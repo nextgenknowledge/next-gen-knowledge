@@ -29,8 +29,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="modern.css">
+  <script src="transitions.js"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -62,31 +64,26 @@
       background:
         repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 8px, transparent 8px 16px),
         linear-gradient(135deg, #12355A, #0A2342 60%, #173A66);
-      box-shadow: 0 0 0 4px #2B4566, 12px 12px 0 4px #030A13;
+      box-shadow: 0 0 0 4px #2B4566, 0 30px 60px -30px rgba(0,0,0,.85);
       transform: rotate(-2deg);
       transition: transform .3s steps(4);
     }
     .bankcard:hover { transform: rotate(0deg) translateY(-4px); }
     .bc-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-    .bc-top span { font-family: var(--pixel); font-size: .55rem; line-height: 1.8; color: var(--gold-bright); }
+    .bc-top span { font-family: var(--pixel); font-size: 0.8rem; line-height: 1.8; color: var(--gold-bright); }
     .chip { width: 52px; height: 40px; background: linear-gradient(var(--gold-dark) 0 0) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--gold-dark) 0 0) 0 50% / 100% 2px no-repeat, var(--gold-bright); box-shadow: inset 0 0 0 3px var(--gold); }
     .bc-number { font-family: var(--term); font-size: clamp(1.4rem, 3.4vw, 2rem); letter-spacing: .14em; color: #E6ECF5; text-shadow: 2px 2px 0 #030A13; }
     .holders { display: flex; align-items: end; justify-content: space-between; gap: 10px; }
-    .holders small { display: block; font-family: var(--pixel); font-size: .42rem; color: #8FA2BA; margin-bottom: 8px; }
+    .holders small { display: block; font-family: var(--pixel); font-size: 0.61rem; color: #8FA2BA; margin-bottom: 8px; }
     .logos { display: flex; }
     .logos img { width: 48px; height: 48px; object-fit: cover; margin-right: -10px; background: #fff; box-shadow: 0 0 0 3px #0A2342; }
-    .bc-brand { font-family: var(--pixel); font-size: .5rem; color: var(--green); text-align: right; line-height: 1.8; }
-    .bc-caption { margin-top: 34px; text-align: right; font-family: var(--term); font-size: 1.3rem; color: #8FA2BA; }
+    .bc-brand { font-family: var(--pixel); font-size: 0.72rem; color: var(--green); text-align: right; line-height: 1.8; }
+    .bc-caption { margin-top: 34px; text-align: right; font-family: var(--term); font-size: 0.96rem; color: #8FA2BA; }
 
-    .statband { display: grid; grid-template-columns: repeat(4, 1fr); background: #030A13; }
-    .statband div { padding: 26px 16px; text-align: center; border-right: 1px solid #13283F; }
-    .statband div:last-child { border-right: 0; }
-    .statband strong { display: block; font-family: var(--term); font-size: 3rem; font-weight: 400; line-height: 1; color: var(--gold-bright); }
-    .statband span { font-family: var(--pixel); font-size: .48rem; line-height: 1.8; color: #8FA2BA; }
 
     /* business cards */
     .bizcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-    .biz { position: relative; display: flex; flex-direction: column; padding: 26px; color: var(--ink); background: var(--paper); box-shadow: 8px 8px 0 #030A13; }
+    .biz { position: relative; display: flex; flex-direction: column; padding: 26px; color: var(--ink); background: var(--paper); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); }
     .biz::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--gold) 0 16px, var(--gold-dark) 16px 32px); }
     .biz-head { display: flex; gap: 16px; align-items: center; margin: 8px 0 16px; }
     .biz-head img { width: 76px; height: 76px; object-fit: cover; flex: none; background: #fff; box-shadow: 0 0 0 3px var(--ink); }
@@ -94,16 +91,14 @@
     .biz .tags .tag { color: var(--ink-soft); background: transparent; border-color: #B9AD8F; font-size: 1rem; }
     .biz .tags .tag.gold { color: #6B5418; border-color: var(--gold-dark); background: rgba(241,215,120,.35); }
     .biz p { color: #4A4334; font-size: .95rem; flex: 1; }
-    .biz-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 2px dashed #B9AD8F; font-family: var(--term); font-size: 1.15rem; }
+    .biz-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 2px dashed #B9AD8F; font-family: var(--term); font-size: 0.85rem; }
     .biz-foot a { font-weight: 700; font-family: var(--body); font-size: .95rem; color: #1C3B6B; border-bottom: 3px solid currentColor; }
     .biz-foot a:hover { color: var(--stamp); }
     .biz-foot .soon { color: var(--ink-soft); }
 
-    .purpose { padding: 28px; }
-    .purpose h3 { font-size: 1.5rem; margin-bottom: 18px; }
 
     /* envelope CTA */
-    .envelope { position: relative; max-width: 860px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); padding-top: clamp(70px, 9vw, 110px); color: var(--ink); text-align: center; background: var(--paper-2); box-shadow: 12px 12px 0 #030A13; overflow: hidden; }
+    .envelope { position: relative; max-width: 860px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); padding-top: clamp(70px, 9vw, 110px); color: var(--ink); text-align: center; background: var(--paper-2); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); overflow: hidden; }
     .envelope::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(60px, 9vw, 96px); background: #D8C99F; clip-path: polygon(0 0, 100% 0, 50% 100%); }
     .envelope::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 10px solid; border-image: repeating-linear-gradient(45deg, var(--stamp) 0 14px, var(--paper-2) 14px 28px, #1C3B6B 28px 42px, var(--paper-2) 42px 56px) 10; }
     .postage { position: absolute; top: 24px; right: 28px; z-index: 1; width: 66px; height: 78px; display: grid; place-items: center; background: var(--paper); box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--stamp); }
@@ -113,13 +108,11 @@
     .envelope h2 { color: var(--ink); position: relative; }
     .envelope p { color: #4A4334; max-width: 560px; margin-inline: auto; position: relative; }
     .envelope .btn { margin-top: 18px; }
-    .address { margin-top: 24px; font-family: var(--term); font-size: 1.4rem; color: #1C3B6B; }
+    .address { margin-top: 24px; font-family: var(--term); font-size: 1.04rem; color: #1C3B6B; }
 
     @media (max-width: 1020px) { .bizcards { grid-template-columns: 1fr 1fr; } .bankcard { margin: 0 auto; } }
     @media (max-width: 700px) {
       .bizcards { grid-template-columns: 1fr; }
-      .statband { grid-template-columns: 1fr 1fr; }
-      .statband div:nth-child(2) { border-right: 0; }
       .bankcard { transform: none; padding: 18px; }
       .logos img { width: 38px; height: 38px; }
       .postage { width: 52px; height: 62px; top: 16px; right: 18px; }
@@ -128,47 +121,26 @@
   </style>
 </head>
 
-<body>
+<body class="m inner page-partnerships">
 
   <!-- NAVIGATION -->
-  <header class="nav-wrap">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="NextGen Knowledge homepage">
-        <img src="logo.png" alt="NextGen Knowledge logo" width="44" height="44">
-        <span class="brand-name">
-          NextGen Knowledge
-          <small>REAL-WORLD EDUCATION</small>
-        </span>
+  <header class="h-nav h-top" id="hNav">
+    <div class="container h-nav-in">
+      <a href="index.html" class="h-brand" aria-label="NextGen Knowledge homepage">
+        <img src="logo.png" alt="" width="34" height="34">
+        <span>NextGen Knowledge</span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="fin-city.html" class="fin-link">FIN CITY</a>
+      <button class="h-menu" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="h-links" id="navLinks" aria-label="Main navigation">
         <a href="about.html">About</a>
         <a href="programs.html">Programs</a>
         <a href="courses.html">Courses</a>
+        <a href="fin-city.html">Fin City</a>
         <a href="team.html">Team</a>
-        <a href="partnerships.html">Partners</a>
+        <a href="partnerships.html" aria-current="page">Partners</a>
         <a href="donate.html">Donate</a>
-        <a href="https://fincity.dev" class="btn btn-small" target="_blank" rel="noopener">Play Fin City</a>
+        <a href="https://fincity.dev" class="h-btn h-btn-sm" target="_blank" rel="noopener">Play Fin City</a>
       </nav>
-    </div>
-
-    <div class="ticker" aria-label="Money concepts ticker">
-      <div class="ticker-track">
-        <span class="ticker-item"><b>PAY.YOURSELF.FIRST</b><span class="up">▲ always</span></span>
-        <span class="ticker-item"><b>IMPULSE.BUYS</b><span class="down">▼ −$38/wk</span></span>
-        <span class="ticker-item"><b>COMPOUND.INTEREST</b><span class="up">▲▲ over time</span></span>
-        <span class="ticker-item"><b>LATE.FEES</b><span class="down">▼ avoid</span></span>
-        <span class="ticker-item"><b>EMERGENCY.FUND</b><span class="up">▲ 3–6 mo</span></span>
-        <span class="ticker-item"><b>RULE.OF.72</b><span class="up">▲ 72 ÷ rate = years to 2×</span></span>
-        <span class="ticker-item"><b>INFLATION</b><span class="down">▼ buying power</span></span>
-        <span class="ticker-item"><b>DIVERSIFY</b><span class="up">▲ spread risk</span></span>
-        <span class="ticker-item"><b>FOMO</b><span class="down">▼ bad trades</span></span>
-        <span class="ticker-item"><b>CREDIT.SCORE</b><span class="up">▲ 300–850</span></span>
-      </div>
     </div>
   </header>
 
@@ -207,13 +179,6 @@
         </div>
       </div>
     </section>
-
-    <div class="statband" aria-label="Partnership overview">
-      <div><strong>04</strong><span>CURRENT PARTNERS</span></div>
-      <div><strong>01</strong><span>SHARED MISSION</span></div>
-      <div><strong>∞</strong><span>POSSIBILITIES</span></div>
-      <div><strong>100%</strong><span>STUDENT-FOCUSED</span></div>
-    </div>
 
     <!-- PARTNERS -->
     <section id="our-partners" class="section">
@@ -261,55 +226,6 @@
             <div class="biz-foot"><span>deerkilldaycamp.com</span><a href="https://www.deerkilldaycamp.com" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- WHY -->
-    <section class="section alt">
-      <div class="container split-2">
-        <div class="reveal">
-          <div class="kicker">Why we collaborate</div>
-          <h2>More connections. <span class="gold">More opportunities.</span></h2>
-          <p>Students benefit when education connects with real-world experience. Partnerships help us broaden the resources, perspectives, and opportunities available to the communities we serve.</p>
-          <div class="cards" style="margin-top: 30px">
-            <article class="card"><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-door"/></svg></span><h3>Accessible learning</h3><p>Help more students access practical financial and career education.</p></article>
-            <article class="card"><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-handshake"/></svg></span><h3>Meaningful connections</h3><p>Bring students and organizations together around shared goals.</p></article>
-            <article class="card"><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-compass"/></svg></span><h3>Real-world perspectives</h3><p>Introduce students to practical knowledge and different career pathways.</p></article>
-          </div>
-        </div>
-
-        <div class="panel px-border purpose reveal">
-          <div class="panel-bar"><span>SHARED PURPOSE</span><span class="live">● OPEN</span></div>
-          <h3>Learning works better together.</h3>
-          <ul class="px-list">
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-check"/></svg><span>Expand the reach of student-centered educational initiatives.</span></li>
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-check"/></svg><span>Share relevant resources, expertise, and learning opportunities.</span></li>
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-check"/></svg><span>Build lasting relationships around financial literacy and student development.</span></li>
-          </ul>
-          <a href="#get-involved" class="btn btn-ghost" style="margin-top: 26px">Explore collaboration →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section alt">
-      <div class="container split-2 top">
-        <div class="reveal">
-          <div class="kicker">Ways to work together</div>
-          <h2>From introduction to <span class="gold">impact.</span></h2>
-          <p>We keep the process straightforward so we can focus on shared goals and practical next steps. We welcome conversations about partnerships that align with our mission and create value for students:</p>
-          <ul class="px-list" style="margin-top: 22px">
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg><span><strong>Educational programs.</strong> Workshops, lessons, and student learning experiences.</span></li>
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-megaphone"/></svg><span><strong>Mentorship &amp; speakers.</strong> Useful perspectives and real-world experience.</span></li>
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-coin"/></svg><span><strong>Funding &amp; resources.</strong> Sponsorships, donations, and resources that support our programs.</span></li>
-            <li><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg><span><strong>Community outreach.</strong> Reach more students through shared outreach efforts.</span></li>
-          </ul>
-        </div>
-        <ol class="steps reveal">
-          <li class="step-row"><span class="n">01</span><div><h3>Start a conversation</h3><p>Tell us about your organization, its mission, and what you hope to accomplish together.</p></div></li>
-          <li class="step-row"><span class="n">02</span><div><h3>Identify shared goals</h3><p>Explore how your expertise, resources, or programs could align with Next-Gen Knowledge's educational mission.</p></div></li>
-          <li class="step-row"><span class="n">03</span><div><h3>Plan the collaboration</h3><p>Discuss practical next steps, responsibilities, and how the collaboration could serve students.</p></div></li>
-        </ol>
       </div>
     </section>
 
@@ -382,7 +298,6 @@
   </footer>
 
   <script src="site.js"></script>
-  <script src="games.js"></script>
 
 </body>
 </html>

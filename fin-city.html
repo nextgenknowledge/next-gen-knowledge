@@ -29,8 +29,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="modern.css">
+  <script src="transitions.js"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -65,19 +67,19 @@
     .fc-banner .tagline { margin: 0 0 18px; font-family: var(--term); font-size: clamp(1.4rem, 3vw, 1.8rem); color: var(--gold-bright); }
     .fc-banner .lede { max-width: 560px; margin: 0 0 28px; }
     .fc-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .fc-pill { padding: 6px 10px; font-family: var(--pixel); font-size: .45rem; line-height: 1.6; color: #14110A; background: var(--green); }
+    .fc-pill { padding: 6px 10px; font-family: var(--pixel); font-size: 0.65rem; line-height: 1.6; color: #14110A; background: var(--green); }
     .fc-pill.gold { background: var(--gold-bright); }
     .fc-pill.dim { color: var(--text); background: rgba(13,32,56,.9); box-shadow: inset 0 0 0 2px #2B4566; }
     .fc-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
     .fc-score { position: relative; width: 340px; padding: 18px 20px 16px; background: rgba(3,10,19,.92); box-shadow: 0 0 0 3px #1D3A2D, 0 0 0 6px #030A13, 12px 12px 0 6px rgba(3,10,19,.55); }
     .fc-score::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
     .fc-score-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .fc-score-live { display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; font-family: var(--pixel); font-size: .45rem; line-height: 1.6; color: #062114; background: var(--green); }
+    .fc-score-live { display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; font-family: var(--pixel); font-size: 0.65rem; line-height: 1.6; color: #062114; background: var(--green); }
     .fc-score-live .fc-dot { width: 7px; height: 7px; background: #062114; box-shadow: none; }
-    .fc-score-label { font-family: var(--pixel); font-size: .45rem; line-height: 1.6; color: var(--gold-bright); letter-spacing: .04em; }
+    .fc-score-label { font-family: var(--pixel); font-size: 0.65rem; line-height: 1.6; color: var(--gold-bright); letter-spacing: .04em; }
     .fc-dot { width: 10px; height: 10px; flex: none; background: var(--green); animation: fcPulse 1.2s steps(2) infinite; }
     @keyframes fcPulse { 50% { opacity: .3; } }
-    .odo { display: flex; align-items: flex-end; gap: 6px; margin: 16px 0 14px; font-family: var(--term); font-size: 4.6rem; line-height: 1; color: var(--green); }
+    .odo { display: flex; align-items: flex-end; gap: 6px; margin: 16px 0 14px; font-family: var(--term); font-size: 3.4rem; line-height: 1; color: var(--green); }
     .odo-d { position: relative; width: .62em; height: 1em; overflow: hidden; text-align: center; background: linear-gradient(#0E2A1E 0 50%, #0A2017 50% 100%); box-shadow: inset 0 0 0 2px #1D3A2D, 0 4px 0 #020810; }
     .odo-d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(2,8,16,.75); }
     .odo-strip { display: block; transition: transform 2.2s cubic-bezier(.16,.84,.24,1); }
@@ -94,22 +96,22 @@
     /* ---------- media + info (store page style) ---------- */
     .store { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 30px; align-items: start; }
     .viewer { margin: 0; min-width: 0; }
-    .viewer-main { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 4px #030A13, 10px 10px 0 4px #030A13; }
+    .viewer-main { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.85); }
     .viewer-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .viewer-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 56px; border: 0; cursor: pointer; font-size: 1.4rem; color: #fff; background: rgba(3,10,19,.7); }
     .viewer-nav:hover, .viewer-nav:focus-visible { background: rgba(3,10,19,.95); outline: 3px solid var(--gold-bright); outline-offset: -3px; }
     .viewer-nav.prev { left: 0; } .viewer-nav.next { right: 0; }
     .viewer figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; color: var(--muted); font-size: .95rem; }
     .viewer figcaption b { color: var(--text); }
-    .viewer figcaption span:last-child { flex: none; font-family: var(--term); font-size: 1.2rem; }
+    .viewer figcaption span:last-child { flex: none; font-family: var(--term); font-size: 0.89rem; }
     .thumbs { display: flex; gap: 10px; margin: 16px 0 0; padding: 4px 4px 10px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
-    .thumbs button { display: block; width: 120px; padding: 0; border: 0; cursor: pointer; background: #000; opacity: .55; box-shadow: 0 0 0 3px #1B3554; transition: opacity .15s steps(2); }
+    .thumbs button { display: block; width: 120px; padding: 0; border: 0; cursor: pointer; background: #000; opacity: .55; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); transition: opacity .15s steps(2); }
     .thumbs button:hover { opacity: .85; }
     .thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--gold-bright); }
     .thumbs button:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
     .thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 
-    .info { padding: 22px; color: var(--ink); background: var(--paper); box-shadow: 10px 10px 0 #030A13; }
+    .info { padding: 22px; color: var(--ink); background: var(--paper); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); }
     .info .capsule { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
     .info .capsule img { width: 72px; height: 72px; flex: none; image-rendering: pixelated; background: #0B1B2F; }
     .info .capsule b { display: block; font-size: 1.3rem; }
@@ -117,7 +119,7 @@
     .info > p { margin: 0 0 16px; font-size: .95rem; color: #3A3428; }
     .facts { margin: 0 0 16px; }
     .facts div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed #B9AD8F; font-size: .9rem; }
-    .facts dt { font-family: var(--pixel); font-size: .42rem; line-height: 2.2; color: #6A6152; }
+    .facts dt { font-family: var(--pixel); font-size: 0.61rem; line-height: 2.2; color: #6A6152; }
     .facts dd { margin: 0; font-weight: 700; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
     .tags li { padding: 4px 8px; font-size: .8rem; font-weight: 700; background: rgba(29,27,22,.09); }
@@ -128,15 +130,15 @@
     .stats-strip div { padding: 22px; text-align: center; border-right: 1px solid #13283F; }
     .stats-strip div:last-child { border-right: 0; }
     .stats-strip strong { display: block; font-family: var(--pixel); font-size: 1rem; color: var(--gold-bright); }
-    .stats-strip span { font-family: var(--term); font-size: 1.3rem; color: #C7D3E3; }
+    .stats-strip span { font-family: var(--term); font-size: 0.96rem; color: #C7D3E3; }
 
     /* ---------- cities ---------- */
     .cities { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
-    .city { grid-column: span 2; display: flex; flex-direction: column; background: #0D2038; box-shadow: 0 0 0 3px #1B3554, 6px 6px 0 3px #030A13; }
+    .city { grid-column: span 2; display: flex; flex-direction: column; background: #0D2038; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 30px 60px -30px rgba(0,0,0,.85); }
     .city:nth-child(4), .city:nth-child(5) { grid-column: span 3; }
     .city img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
     .city div { padding: 16px 18px 18px; }
-    .city small { display: block; margin-bottom: 6px; font-family: var(--pixel); font-size: .45rem; line-height: 1.8; color: var(--c, var(--gold-bright)); }
+    .city small { display: block; margin-bottom: 6px; font-family: var(--pixel); font-size: 0.65rem; line-height: 1.8; color: var(--c, var(--gold-bright)); }
     .city h3 { margin: 0 0 6px; font-stretch: 100%; }
     .city p { margin: 0; font-size: .93rem; color: var(--muted); }
 
@@ -144,7 +146,7 @@
     .feat { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
     .feat + .feat { margin-top: clamp(50px, 7vw, 80px); }
     .feat:nth-child(even) .feat-shot { order: 2; }
-    .feat-shot { margin: 0; box-shadow: 0 0 0 4px #030A13, 10px 10px 0 4px #030A13; }
+    .feat-shot { margin: 0; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.85); }
     .feat-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
     .feat h3 { margin: 0 0 12px; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.15; font-stretch: 100%; }
     .feat p { margin: 0 0 12px; color: var(--muted); }
@@ -153,20 +155,12 @@
     .feat li::before { content: "▶"; position: absolute; left: 0; top: 7px; font-size: .7rem; color: var(--green); }
 
     /* ---------- also included ---------- */
-    .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .extra { display: flex; gap: 14px; padding: 18px; background: #0A1A2E; box-shadow: inset 0 0 0 3px #1B3554; }
-    .extra .px-icon { flex: none; width: 26px; height: 26px; color: var(--gold-bright); }
-    .extra h3 { margin: 0 0 4px; font-size: 1rem; font-stretch: 100%; }
-    .extra p { margin: 0; font-size: .9rem; color: var(--muted); }
 
     /* ---------- how to play ---------- */
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
-    .step { padding: 22px; background: #0D2038; box-shadow: 0 0 0 3px #1B3554; }
-    .step b { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; font-family: var(--pixel); font-size: .7rem; color: #14110A; background: var(--gold-bright); }
+    .step { padding: 22px; background: #0D2038; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+    .step b { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; font-family: var(--pixel); font-size: 0.82rem; color: #14110A; background: var(--gold-bright); }
     .step h3 { margin: 0 0 6px; font-stretch: 100%; }
     .step p { margin: 0; color: var(--muted); font-size: .95rem; }
-    .play-cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-    .play-cta p { margin: 0; color: var(--muted); }
 
     /* feedback */
     #feedback .section-head { margin-inline: auto; text-align: center; }
@@ -181,7 +175,6 @@
       .cities { grid-template-columns: 1fr 1fr; }
       .city, .city:nth-child(4), .city:nth-child(5) { grid-column: auto; }
       .city:first-child { grid-column: 1 / -1; }
-      .extras { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 700px) {
       .fc-banner::before { background: linear-gradient(0deg, rgba(5,13,25,.97) 0%, rgba(5,13,25,.88) 55%, rgba(5,13,25,.55) 100%); }
@@ -199,47 +192,26 @@
   </style>
 </head>
 
-<body>
+<body class="m inner page-fin-city">
 
   <!-- NAVIGATION -->
-  <header class="nav-wrap">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="NextGen Knowledge homepage">
-        <img src="logo.png" alt="NextGen Knowledge logo" width="44" height="44">
-        <span class="brand-name">
-          NextGen Knowledge
-          <small>REAL-WORLD EDUCATION</small>
-        </span>
+  <header class="h-nav h-top" id="hNav">
+    <div class="container h-nav-in">
+      <a href="index.html" class="h-brand" aria-label="NextGen Knowledge homepage">
+        <img src="logo.png" alt="" width="34" height="34">
+        <span>NextGen Knowledge</span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="fin-city.html" class="fin-link">FIN CITY</a>
+      <button class="h-menu" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="h-links" id="navLinks" aria-label="Main navigation">
         <a href="about.html">About</a>
         <a href="programs.html">Programs</a>
         <a href="courses.html">Courses</a>
+        <a href="fin-city.html" aria-current="page">Fin City</a>
         <a href="team.html">Team</a>
         <a href="partnerships.html">Partners</a>
         <a href="donate.html">Donate</a>
-        <a href="https://fincity.dev" class="btn btn-small" target="_blank" rel="noopener">Play Fin City</a>
+        <a href="https://fincity.dev" class="h-btn h-btn-sm" target="_blank" rel="noopener">Play Fin City</a>
       </nav>
-    </div>
-
-    <div class="ticker" aria-label="Money concepts ticker">
-      <div class="ticker-track">
-        <span class="ticker-item"><b>PAY.YOURSELF.FIRST</b><span class="up">▲ always</span></span>
-        <span class="ticker-item"><b>IMPULSE.BUYS</b><span class="down">▼ −$38/wk</span></span>
-        <span class="ticker-item"><b>COMPOUND.INTEREST</b><span class="up">▲▲ over time</span></span>
-        <span class="ticker-item"><b>LATE.FEES</b><span class="down">▼ avoid</span></span>
-        <span class="ticker-item"><b>EMERGENCY.FUND</b><span class="up">▲ 3–6 mo</span></span>
-        <span class="ticker-item"><b>RULE.OF.72</b><span class="up">▲ 72 ÷ rate = years to 2×</span></span>
-        <span class="ticker-item"><b>INFLATION</b><span class="down">▼ buying power</span></span>
-        <span class="ticker-item"><b>DIVERSIFY</b><span class="up">▲ spread risk</span></span>
-        <span class="ticker-item"><b>FOMO</b><span class="down">▼ bad trades</span></span>
-        <span class="ticker-item"><b>CREDIT.SCORE</b><span class="up">▲ 300–850</span></span>
-      </div>
     </div>
   </header>
 
@@ -394,43 +366,6 @@
       </div>
     </section>
 
-    <!-- ALSO INCLUDED -->
-    <section class="section" id="included">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Also included</div>
-          <h2>Made for players, <span class="gold">parents and teachers.</span></h2>
-        </div>
-        <div class="extras">
-          <div class="extra reveal"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg><div><h3>No account needed</h3><p>No sign-up and no ads. Progress saves in your browser, and you can export it as a file.</p></div></div>
-          <div class="extra reveal"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg><div><h3>Progress report</h3><p>Download a teacher and parent report right from the pause menu.</p></div></div>
-          <div class="extra reveal"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-gamepad"/></svg><div><h3>Runs on Chromebooks</h3><p>Low, Medium and High quality settings keep it smooth on school laptops.</p></div></div>
-          <div class="extra reveal"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-star"/></svg><div><h3>Make it yours</h3><p>Create your character, earn outfits from quests, own a home and adopt a pet.</p></div></div>
-          <div class="extra reveal"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-cap"/></svg><div><h3>Learn hub</h3><p>Brush up on any topic with short lessons and a glossary of money words.</p></div></div>
-          <div class="extra reveal"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-shield"/></svg><div><h3>Nicknames only</h3><p>Players use a fun nickname, never a real name. We use Google Analytics to count visits and milestones.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW TO PLAY -->
-    <section class="section alt" id="how-to-play">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">How to play</div>
-          <h2>Start playing in <span class="gold">under a minute.</span></h2>
-        </div>
-        <div class="steps">
-          <div class="step reveal"><b>1</b><h3>Go to fincity.dev</h3><p>It runs right in your browser. Nothing to download or sign up for.</p></div>
-          <div class="step reveal"><b>2</b><h3>Name your game</h3><p>Pick a nickname (never your real name), choose Entry or Advanced and make your character.</p></div>
-          <div class="step reveal"><b>3</b><h3>Start exploring</h3><p>Begin in Fin-City Park with NextGen Narwhal, then step through a portal to your first city.</p></div>
-        </div>
-        <div class="play-cta reveal">
-          <a href="https://fincity.dev" class="btn" target="_blank" rel="noopener">Play Fin City free ↗</a>
-          <p><a class="text-link" href="https://www.instagram.com/reel/DeUTNG4O01F/" target="_blank" rel="noopener noreferrer">Watch the teaser</a> · <a class="text-link" href="#feedback">Send feedback</a></p>
-        </div>
-      </div>
-    </section>
-
     <!-- FEEDBACK BOX (posts to the Fin City feedback Google Form, see site.js) -->
     <section class="section" id="feedback">
       <div class="container">
@@ -540,7 +475,7 @@
   </footer>
 
   <script src="site.js"></script>
-  <script src="games.js"></script>
+  <script src="windows.js"></script>
   <script>
     /* Screenshot viewer: main image, arrows, thumbnails and arrow keys */
     (function () {

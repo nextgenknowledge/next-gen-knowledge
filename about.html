@@ -29,8 +29,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="modern.css">
+  <script src="transitions.js"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -57,25 +59,22 @@
     /* annual report cover */
     .report {
       position: relative; padding: 30px 30px 26px; color: var(--ink); background: var(--paper);
-      box-shadow: 10px 10px 0 #030A13; transform: rotate(1.2deg);
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); transform: rotate(1.2deg);
     }
     .report::before { content: ""; position: absolute; inset: 10px; border: 2px solid rgba(29,27,22,.16); pointer-events: none; }
-    .report-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--pixel); font-size: .5rem; line-height: 1.8; color: var(--ink-soft); border-bottom: 3px double var(--ink-soft); padding-bottom: 12px; }
-    .report-big { margin: 18px 0 2px; font-family: var(--term); font-size: 5rem; line-height: .9; color: var(--green-deep); }
+    .report-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--pixel); font-size: 0.72rem; line-height: 1.8; color: var(--ink-soft); border-bottom: 3px double var(--ink-soft); padding-bottom: 12px; }
+    .report-big { margin: 18px 0 2px; font-family: var(--term); font-size: 3.7rem; line-height: .9; color: var(--green-deep); }
     .report-cap { margin: 0 0 18px; color: var(--ink-soft); font-size: .95rem; }
     .report-figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid #CDBF9C; }
     .report-figs div { padding: 12px 6px; border-bottom: 1px solid #CDBF9C; }
     .report-figs div:nth-child(odd) { border-right: 1px solid #CDBF9C; padding-right: 12px; }
     .report-figs div:nth-child(even) { padding-left: 14px; }
-    .report-figs strong { display: block; font-family: var(--term); font-size: 1.8rem; font-weight: 400; line-height: 1; color: var(--ink); }
+    .report-figs strong { display: block; font-family: var(--term); font-size: 1.33rem; font-weight: 400; line-height: 1; color: var(--ink); }
     .report-figs span { font-size: .85rem; color: var(--ink-soft); }
     .report-figs strong span { font-size: inherit; color: inherit; }
-    .report-foot { margin: 16px 0 0; font-family: var(--term); font-size: 1.15rem; color: var(--ink-soft); }
+    .report-foot { margin: 16px 0 0; font-family: var(--term); font-size: 0.85rem; color: var(--ink-soft); }
     .report .stamp { position: absolute; right: 22px; top: 70px; }
 
-    .focus-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding: 22px 0; background: #030A13; }
-    .focus-row span { display: inline-flex; align-items: center; gap: 10px; font-family: var(--term); font-size: 1.3rem; color: #C7D3E3; }
-    .focus-row .px-icon { width: 20px; height: 20px; color: var(--gold-bright); }
 
     /* growth-chart timeline */
     .chart { --c: #2B4566; padding: 24px; background: #0A1A2E; }
@@ -86,96 +85,49 @@
       box-shadow: inset -6px 0 0 rgba(0,0,0,.25);
       transition: background .12s steps(2);
     }
-    .milestone span { position: absolute; top: -30px; left: 0; right: 0; text-align: center; font-family: var(--pixel); font-size: .55rem; color: #8FA2BA; }
+    .milestone span { position: absolute; top: -30px; left: 0; right: 0; text-align: center; font-family: var(--pixel); font-size: 0.8rem; color: #8FA2BA; }
     .milestone[aria-selected="true"] { background: repeating-linear-gradient(to top, var(--gold) 0 10px, var(--gold-bright) 10px 12px); }
     .milestone[aria-selected="true"] span { color: var(--gold-bright); }
     .milestone:hover { background: repeating-linear-gradient(to top, #2E9E5B 0 10px, #39B56B 10px 12px); }
-    .chart-axis { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--term); font-size: 1.05rem; color: #7E90A8; }
+    .chart-axis { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--term); font-size: 0.78rem; color: #7E90A8; }
     .milestone-detail { margin-top: 22px; padding: 18px; background: #071426; box-shadow: inset 4px 0 0 var(--gold); min-height: 150px; }
     .milestone-detail h3 { margin: 0 0 6px; font-stretch: 100%; }
     .milestone-detail .sub { color: var(--text); margin: 0 0 8px; font-weight: 600; }
     .milestone-detail p { margin: 0; }
 
     /* mission certificate */
-    .certificate {
-      position: relative; padding: clamp(28px, 5vw, 54px); color: var(--ink); text-align: center;
-      background:
-        radial-gradient(circle at 50% 50%, transparent 60%, rgba(156,123,37,.12)),
-        var(--paper);
-      box-shadow: 12px 12px 0 #030A13;
-    }
-    .certificate::before { content: ""; position: absolute; inset: 14px; border: 6px double var(--gold-dark); pointer-events: none; }
-    .certificate .kicker { justify-content: center; color: var(--gold-dark); }
-    .certificate .kicker::before { background: var(--gold-dark); box-shadow: 12px 0 0 var(--gold), 24px 0 0 var(--gold-bright); }
-    .certificate h2 { color: var(--ink); max-width: 760px; margin: 0 auto 20px; }
-    .certificate p { color: #4A4334; max-width: 680px; margin-inline: auto; }
-    .signatures { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin: 30px 0 28px; }
-    .signatures span { min-width: 180px; padding-top: 8px; border-top: 2px solid var(--ink); font-family: var(--pixel); font-size: .48rem; line-height: 1.8; color: var(--ink-soft); }
-    .signatures b { display: block; font-family: var(--term); font-size: 1.6rem; font-weight: 400; color: #1C3B6B; margin-bottom: -2px; }
-    .certificate .stamp { position: absolute; right: 44px; bottom: 40px; transform: rotate(-12deg); }
 
-    .principle { display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 26px; background: #0D2038; box-shadow: 0 0 0 3px var(--gold-dark); }
-    .principle .tile { width: 64px; height: 64px; }
-    .principle h3 { margin: 4px 0 8px; font-stretch: 100%; }
-    .principle p { margin: 0; }
 
-    .roles .role { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; padding: 14px; margin-bottom: 10px; background: #0F2541; box-shadow: 0 0 0 3px #1B3554; }
-    .roles .role:last-child { margin-bottom: 0; }
-    .roles h3 { margin: 0 0 2px; font-size: 1rem; font-stretch: 100%; }
-    .roles p { margin: 0; font-size: .9rem; }
 
     @media (max-width: 1020px) { .report { transform: none; } }
     @media (max-width: 600px) {
       .report-big { font-size: 3.8rem; }
       .bars { height: 210px; gap: 8px; }
       .milestone span { font-size: .45rem; }
-      .certificate .stamp { position: static; margin-top: 10px; }
-      .principle { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
-<body>
+<body class="m inner page-about">
 
   <!-- NAVIGATION -->
-  <header class="nav-wrap">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="NextGen Knowledge homepage">
-        <img src="logo.png" alt="NextGen Knowledge logo" width="44" height="44">
-        <span class="brand-name">
-          NextGen Knowledge
-          <small>REAL-WORLD EDUCATION</small>
-        </span>
+  <header class="h-nav h-top" id="hNav">
+    <div class="container h-nav-in">
+      <a href="index.html" class="h-brand" aria-label="NextGen Knowledge homepage">
+        <img src="logo.png" alt="" width="34" height="34">
+        <span>NextGen Knowledge</span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="fin-city.html" class="fin-link">FIN CITY</a>
-        <a href="about.html">About</a>
+      <button class="h-menu" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="h-links" id="navLinks" aria-label="Main navigation">
+        <a href="about.html" aria-current="page">About</a>
         <a href="programs.html">Programs</a>
         <a href="courses.html">Courses</a>
+        <a href="fin-city.html">Fin City</a>
         <a href="team.html">Team</a>
         <a href="partnerships.html">Partners</a>
         <a href="donate.html">Donate</a>
-        <a href="https://fincity.dev" class="btn btn-small" target="_blank" rel="noopener">Play Fin City</a>
+        <a href="https://fincity.dev" class="h-btn h-btn-sm" target="_blank" rel="noopener">Play Fin City</a>
       </nav>
-    </div>
-
-    <div class="ticker" aria-label="Money concepts ticker">
-      <div class="ticker-track">
-        <span class="ticker-item"><b>PAY.YOURSELF.FIRST</b><span class="up">▲ always</span></span>
-        <span class="ticker-item"><b>IMPULSE.BUYS</b><span class="down">▼ −$38/wk</span></span>
-        <span class="ticker-item"><b>COMPOUND.INTEREST</b><span class="up">▲▲ over time</span></span>
-        <span class="ticker-item"><b>LATE.FEES</b><span class="down">▼ avoid</span></span>
-        <span class="ticker-item"><b>EMERGENCY.FUND</b><span class="up">▲ 3–6 mo</span></span>
-        <span class="ticker-item"><b>RULE.OF.72</b><span class="up">▲ 72 ÷ rate = years to 2×</span></span>
-        <span class="ticker-item"><b>INFLATION</b><span class="down">▼ buying power</span></span>
-        <span class="ticker-item"><b>DIVERSIFY</b><span class="up">▲ spread risk</span></span>
-        <span class="ticker-item"><b>FOMO</b><span class="down">▼ bad trades</span></span>
-        <span class="ticker-item"><b>CREDIT.SCORE</b><span class="up">▲ 300–850</span></span>
-      </div>
     </div>
   </header>
 
@@ -293,60 +245,6 @@
       </div>
     </section>
 
-    <!-- MISSION CERTIFICATE -->
-    <section class="section" id="mission">
-      <div class="container">
-        <div class="certificate reveal">
-          <div class="kicker">Our mission</div>
-          <h2>Make real-world education accessible.</h2>
-          <p>NextGen Knowledge is a student-led educational organization focused on making practical learning available to the next generation.</p>
-          <p>We believe students should have opportunities to explore financial concepts, ask questions, practice decision-making, and develop skills that can support them throughout life. We aim to make that learning approachable through free educational programs, community workshops, and new interactive experiences.</p>
-          <div class="signatures" aria-hidden="true">
-            <span><b>NextGen Knowledge</b>ISSUED BY</span>
-            <span><b>The next generation</b>PAYABLE TO</span>
-          </div>
-          <a class="btn btn-ink" href="partnerships.html">Get involved →</a>
-          <span class="stamp" aria-hidden="true">Free of charge</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRINCIPLES -->
-    <section class="section alt" id="principles">
-      <div class="container split-2 top">
-        <div class="reveal">
-          <div class="kicker">What guides us</div>
-          <h2>Our work starts with <span class="gold">what matters.</span></h2>
-          <p>These principles shape how we design our programs, work with communities, and approach educational opportunities.</p>
-        </div>
-
-        <div class="reveal">
-          <div class="tablist" role="tablist" aria-label="Our guiding principles">
-            <button role="tab" id="t-acc" aria-controls="p-acc" aria-selected="true">Accessibility</button>
-            <button role="tab" id="t-pra" aria-controls="p-pra" aria-selected="false" tabindex="-1">Practicality</button>
-            <button role="tab" id="t-com" aria-controls="p-com" aria-selected="false" tabindex="-1">Community</button>
-            <button role="tab" id="t-inn" aria-controls="p-inn" aria-selected="false" tabindex="-1">Innovation</button>
-          </div>
-          <div class="principle" id="p-acc" role="tabpanel" aria-labelledby="t-acc">
-            <span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-door"/></svg></span>
-            <div><h3>Learning should be within reach.</h3><p>We work to lower barriers to educational opportunities. Our free programs and outreach efforts aim to help more students access useful knowledge, regardless of their previous experience.</p></div>
-          </div>
-          <div class="principle" id="p-pra" role="tabpanel" aria-labelledby="t-pra" hidden>
-            <span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-puzzle"/></svg></span>
-            <div><h3>Knowledge should have a purpose.</h3><p>We emphasize concepts students can apply outside a lesson. Through examples, activities, and guided exercises, we aim to connect learning with real decisions and everyday life.</p></div>
-          </div>
-          <div class="principle" id="p-com" role="tabpanel" aria-labelledby="t-com" hidden>
-            <span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span>
-            <div><h3>Progress happens together.</h3><p>Students, families, volunteers, educators, and community organizations all play a role in expanding access to education. We value collaboration and shared learning.</p></div>
-          </div>
-          <div class="principle" id="p-inn" role="tabpanel" aria-labelledby="t-inn" hidden>
-            <span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg></span>
-            <div><h3>There is always a better way to learn.</h3><p>We explore new formats for educational experiences, including interactive projects, simulations, and technology-enabled tools that can make learning more engaging.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="section" id="faq">
       <div class="container split-2 top">
@@ -458,7 +356,6 @@
   </footer>
 
   <script src="site.js"></script>
-  <script src="games.js"></script>
 
 </body>
 </html>

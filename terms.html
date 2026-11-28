@@ -29,8 +29,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="modern.css">
+  <script src="transitions.js"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -62,47 +64,26 @@
   </style>
 </head>
 
-<body>
+<body class="m inner page-terms">
 
   <!-- NAVIGATION -->
-  <header class="nav-wrap">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="NextGen Knowledge homepage">
-        <img src="logo.png" alt="NextGen Knowledge logo" width="44" height="44">
-        <span class="brand-name">
-          NextGen Knowledge
-          <small>REAL-WORLD EDUCATION</small>
-        </span>
+  <header class="h-nav h-top" id="hNav">
+    <div class="container h-nav-in">
+      <a href="index.html" class="h-brand" aria-label="NextGen Knowledge homepage">
+        <img src="logo.png" alt="" width="34" height="34">
+        <span>NextGen Knowledge</span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="fin-city.html" class="fin-link">FIN CITY</a>
+      <button class="h-menu" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="h-links" id="navLinks" aria-label="Main navigation">
         <a href="about.html">About</a>
         <a href="programs.html">Programs</a>
         <a href="courses.html">Courses</a>
+        <a href="fin-city.html">Fin City</a>
         <a href="team.html">Team</a>
         <a href="partnerships.html">Partners</a>
         <a href="donate.html">Donate</a>
-        <a href="https://fincity.dev" class="btn btn-small" target="_blank" rel="noopener">Play Fin City</a>
+        <a href="https://fincity.dev" class="h-btn h-btn-sm" target="_blank" rel="noopener">Play Fin City</a>
       </nav>
-    </div>
-
-    <div class="ticker" aria-label="Money concepts ticker">
-      <div class="ticker-track">
-        <span class="ticker-item"><b>PAY.YOURSELF.FIRST</b><span class="up">▲ always</span></span>
-        <span class="ticker-item"><b>IMPULSE.BUYS</b><span class="down">▼ −$38/wk</span></span>
-        <span class="ticker-item"><b>COMPOUND.INTEREST</b><span class="up">▲▲ over time</span></span>
-        <span class="ticker-item"><b>LATE.FEES</b><span class="down">▼ avoid</span></span>
-        <span class="ticker-item"><b>EMERGENCY.FUND</b><span class="up">▲ 3–6 mo</span></span>
-        <span class="ticker-item"><b>RULE.OF.72</b><span class="up">▲ 72 ÷ rate = years to 2×</span></span>
-        <span class="ticker-item"><b>INFLATION</b><span class="down">▼ buying power</span></span>
-        <span class="ticker-item"><b>DIVERSIFY</b><span class="up">▲ spread risk</span></span>
-        <span class="ticker-item"><b>FOMO</b><span class="down">▼ bad trades</span></span>
-        <span class="ticker-item"><b>CREDIT.SCORE</b><span class="up">▲ 300–850</span></span>
-      </div>
     </div>
   </header>
 

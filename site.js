@@ -25,6 +25,14 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
   }
 
+  /* FROSTED NAV ONCE THE PAGE SCROLLS */
+  const hNav = document.getElementById("hNav");
+  if (hNav) {
+    const setNav = () => hNav.classList.toggle("scrolled", window.scrollY > 8);
+    setNav();
+    window.addEventListener("scroll", setNav, { passive: true });
+  }
+
   /* MARK CURRENT PAGE IN NAV */
   const page = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav-links a").forEach(link => {
@@ -163,3 +171,4 @@ document.querySelectorAll("form[data-feedback]").forEach(form => {
     done.hidden = true; error.textContent = "Type a little feedback first."; newTicket(); text.focus();
   });
 });
+

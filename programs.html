@@ -29,8 +29,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="modern.css">
+  <script src="transitions.js"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -59,7 +61,7 @@
     .paused {
       display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center;
       padding: clamp(24px, 4vw, 40px); background: #0D2038;
-      box-shadow: 0 0 0 4px var(--gold), 10px 10px 0 4px #030A13;
+      box-shadow: 0 0 0 4px var(--gold), 0 30px 60px -30px rgba(0,0,0,.85);
       background-image: repeating-linear-gradient(135deg, rgba(241,215,120,.06) 0 14px, transparent 14px 28px);
     }
     .paused h2 { margin-bottom: 12px; }
@@ -71,53 +73,44 @@
       box-shadow: inset 0 0 0 6px #fff;
       transform: rotate(-6deg);
     }
-    .paused-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; font-family: var(--pixel); font-size: .5rem; color: var(--stamp); border: 3px dashed var(--stamp); transform: rotate(-2deg); }
+    .paused-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; font-family: var(--pixel); font-size: 0.72rem; color: var(--stamp); border: 3px dashed var(--stamp); transform: rotate(-2deg); }
     @media (max-width: 600px) { .paused { grid-template-columns: 1fr; } .paused-sign { width: 110px; height: 110px; font-size: .75rem; } }
 
     /* program statements */
     .accounts { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
-    .statement { display: flex; flex-direction: column; color: var(--ink); background: var(--paper); box-shadow: 10px 10px 0 #030A13; }
+    .statement { display: flex; flex-direction: column; color: var(--ink); background: var(--paper); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); }
     .statement.adv { background: #E8EEF6; }
     .st-head { padding: 26px 28px 22px; color: var(--text); background: #12355A; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 6px, transparent 6px 12px); }
     .statement.adv .st-head { background-color: #0A2342; }
-    .st-head .acct { display: flex; justify-content: space-between; gap: 10px; font-family: var(--pixel); font-size: .48rem; line-height: 1.8; color: var(--gold-bright); }
+    .st-head .acct { display: flex; justify-content: space-between; gap: 10px; font-family: var(--pixel); font-size: 0.7rem; line-height: 1.8; color: var(--gold-bright); }
     .st-head h3 { margin: 14px 0 8px; font-size: 2rem; color: var(--text); }
     .st-head p { margin: 0; color: #C7D3E3; }
     .st-meta { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 3px double var(--ink-soft); }
     .st-meta div { padding: 14px 16px; border-right: 1px solid #CDBF9C; }
     .st-meta div:last-child { border-right: 0; }
-    .st-meta small { display: block; font-family: var(--pixel); font-size: .42rem; line-height: 1.8; color: var(--ink-soft); }
-    .st-meta strong { font-family: var(--term); font-size: 1.5rem; font-weight: 400; }
+    .st-meta small { display: block; font-family: var(--pixel); font-size: 0.61rem; line-height: 1.8; color: var(--ink-soft); }
+    .st-meta strong { font-family: var(--term); font-size: 1.11rem; font-weight: 400; }
     .st-body { padding: 18px 28px 28px; display: flex; flex-direction: column; flex: 1; }
-    .st-body h4 { margin: 6px 0 10px; font-family: var(--pixel); font-size: .5rem; line-height: 1.8; color: var(--ink-soft); }
+    .st-body h4 { margin: 6px 0 10px; font-family: var(--pixel); font-size: 0.72rem; line-height: 1.8; color: var(--ink-soft); }
     .line { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #B9AD8F; }
     .line .px-icon { width: 20px; height: 20px; margin-top: 3px; color: var(--green-deep); }
     .line strong { display: block; }
     .line span { color: #4A4334; font-size: .93rem; }
     .st-extra { margin: 18px 0 0; padding: 14px 16px; font-size: .93rem; color: #4A4334; background: rgba(29,27,22,.06); }
-    .st-extra b { font-family: var(--pixel); font-size: .45rem; display: block; color: var(--ink-soft); margin-bottom: 4px; }
+    .st-extra b { font-family: var(--pixel); font-size: 0.65rem; display: block; color: var(--ink-soft); margin-bottom: 4px; }
     .st-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
     .st-kpis div { padding: 12px 14px; background: rgba(29,27,22,.06); }
-    .st-kpis strong { display: block; font-family: var(--term); font-size: 1.7rem; font-weight: 400; line-height: 1.1; color: #1C3B6B; }
+    .st-kpis strong { display: block; font-family: var(--term); font-size: 1.26rem; font-weight: 400; line-height: 1.1; color: #1C3B6B; }
     .st-kpis span { font-size: .85rem; color: #4A4334; }
     .st-btns { display: flex; flex-wrap: wrap; gap: 20px; margin-top: auto; padding-top: 24px; }
-    .gains { margin-top: 34px; }
-    .gains b { display: block; margin-bottom: 10px; font-family: var(--pixel); font-size: .5rem; color: #8FA2BA; font-weight: 400; }
 
     /* approach pipeline */
-    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
-    .pipe { position: relative; }
-    .pipe:not(:last-child)::after {
-      content: ""; position: absolute; top: 46px; right: -28px; width: 22px; height: 14px;
-      background: linear-gradient(90deg, var(--gold) 0 60%, transparent 60%), var(--gold);
-      clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%);
-    }
 
     /* curriculum ledger */
-    .ledger-tbl { width: 100%; border-collapse: collapse; color: var(--ink); background: var(--paper); box-shadow: 10px 10px 0 #030A13; }
-    .ledger-tbl th { text-align: left; padding: 14px 18px; font-family: var(--pixel); font-size: .48rem; line-height: 1.8; color: var(--ink-soft); border-bottom: 3px double var(--ink-soft); }
+    .ledger-tbl { width: 100%; border-collapse: collapse; color: var(--ink); background: var(--paper); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); }
+    .ledger-tbl th { text-align: left; padding: 14px 18px; font-family: var(--pixel); font-size: 0.7rem; line-height: 1.8; color: var(--ink-soft); border-bottom: 3px double var(--ink-soft); }
     .ledger-tbl td { padding: 16px 18px; border-bottom: 1px solid #CDBF9C; vertical-align: top; }
-    .ledger-tbl td:first-child { font-family: var(--term); font-size: 1.4rem; color: var(--green-deep); white-space: nowrap; width: 150px; }
+    .ledger-tbl td:first-child { font-family: var(--term); font-size: 1.04rem; color: var(--green-deep); white-space: nowrap; width: 150px; }
     .ledger-tbl td strong { display: block; margin-bottom: 4px; }
     .ledger-tbl td span { color: #4A4334; font-size: .95rem; }
     .ledger-tbl tr.final td { background: rgba(241,215,120,.35); }
@@ -125,16 +118,12 @@
     .curr-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; }
     .curr-meta h3 { margin: 0; font-size: 1.5rem; }
     .notice { margin-top: 26px; padding: 16px 18px; font-size: .93rem; color: #C8D3E1; background: rgba(217,182,77,.08); box-shadow: inset 4px 0 0 var(--gold); }
-    .notice strong { color: var(--gold-bright); font-family: var(--pixel); font-size: .48rem; display: block; margin-bottom: 6px; }
-    .fineprint { margin-top: 22px; text-align: center; font-size: .9rem; }
+    .notice strong { color: var(--gold-bright); font-family: var(--pixel); font-size: 0.7rem; display: block; margin-bottom: 6px; }
 
     @media (max-width: 1020px) {
       .accounts { grid-template-columns: 1fr; }
-      .pipeline { grid-template-columns: 1fr 1fr; }
-      .pipe::after { display: none; }
     }
     @media (max-width: 600px) {
-      .pipeline { grid-template-columns: 1fr; }
       .st-head, .st-body { padding-inline: 18px; }
       .st-meta div { padding: 12px 8px; }
       .st-meta strong { font-size: 1.2rem; white-space: nowrap; }
@@ -144,47 +133,26 @@
   </style>
 </head>
 
-<body>
+<body class="m inner page-programs">
 
   <!-- NAVIGATION -->
-  <header class="nav-wrap">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="NextGen Knowledge homepage">
-        <img src="logo.png" alt="NextGen Knowledge logo" width="44" height="44">
-        <span class="brand-name">
-          NextGen Knowledge
-          <small>REAL-WORLD EDUCATION</small>
-        </span>
+  <header class="h-nav h-top" id="hNav">
+    <div class="container h-nav-in">
+      <a href="index.html" class="h-brand" aria-label="NextGen Knowledge homepage">
+        <img src="logo.png" alt="" width="34" height="34">
+        <span>NextGen Knowledge</span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="fin-city.html" class="fin-link">FIN CITY</a>
+      <button class="h-menu" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="h-links" id="navLinks" aria-label="Main navigation">
         <a href="about.html">About</a>
-        <a href="programs.html">Programs</a>
+        <a href="programs.html" aria-current="page">Programs</a>
         <a href="courses.html">Courses</a>
+        <a href="fin-city.html">Fin City</a>
         <a href="team.html">Team</a>
         <a href="partnerships.html">Partners</a>
         <a href="donate.html">Donate</a>
-        <a href="https://fincity.dev" class="btn btn-small" target="_blank" rel="noopener">Play Fin City</a>
+        <a href="https://fincity.dev" class="h-btn h-btn-sm" target="_blank" rel="noopener">Play Fin City</a>
       </nav>
-    </div>
-
-    <div class="ticker" aria-label="Money concepts ticker">
-      <div class="ticker-track">
-        <span class="ticker-item"><b>PAY.YOURSELF.FIRST</b><span class="up">▲ always</span></span>
-        <span class="ticker-item"><b>IMPULSE.BUYS</b><span class="down">▼ −$38/wk</span></span>
-        <span class="ticker-item"><b>COMPOUND.INTEREST</b><span class="up">▲▲ over time</span></span>
-        <span class="ticker-item"><b>LATE.FEES</b><span class="down">▼ avoid</span></span>
-        <span class="ticker-item"><b>EMERGENCY.FUND</b><span class="up">▲ 3–6 mo</span></span>
-        <span class="ticker-item"><b>RULE.OF.72</b><span class="up">▲ 72 ÷ rate = years to 2×</span></span>
-        <span class="ticker-item"><b>INFLATION</b><span class="down">▼ buying power</span></span>
-        <span class="ticker-item"><b>DIVERSIFY</b><span class="up">▲ spread risk</span></span>
-        <span class="ticker-item"><b>FOMO</b><span class="down">▼ bad trades</span></span>
-        <span class="ticker-item"><b>CREDIT.SCORE</b><span class="up">▲ 300–850</span></span>
-      </div>
     </div>
   </header>
 
@@ -266,32 +234,6 @@
           </article>
         </div>
 
-      </div>
-    </section>
-
-    <!-- APPROACH -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Our approach</div>
-          <h2>Learn it. Practice it. <span class="gold">Put it to work.</span></h2>
-          <p>Financial literacy becomes more meaningful when students can connect concepts to decisions. Our programs pair instruction with hands-on practice to build understanding and confidence.</p>
-        </div>
-        <div class="pipeline">
-          <article class="card pipe reveal"><span class="num">STAGE 01</span><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span><h3>Learn</h3><p>Understand key concepts through structured lessons and guided discussion.</p></article>
-          <article class="card pipe reveal"><span class="num">STAGE 02</span><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-gamepad"/></svg></span><h3>Simulate</h3><p>Work through realistic scenarios and practice making informed decisions.</p></article>
-          <article class="card pipe reveal"><span class="num">STAGE 03</span><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-chart"/></svg></span><h3>Analyze</h3><p>Compare alternatives, evaluate trade-offs, and explain your reasoning.</p></article>
-          <article class="card pipe reveal"><span class="num">STAGE 04</span><span class="tile"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-target"/></svg></span><h3>Apply</h3><p>Use your knowledge in projects, financial plans, and investment challenges.</p></article>
-        </div>
-        <div class="gains reveal">
-          <b>WHAT STUDENTS GAIN</b>
-          <div class="tags">
-            <span class="tag gold">Financial confidence</span>
-            <span class="tag gold">Critical thinking</span>
-            <span class="tag gold">Analytical skills</span>
-            <span class="tag gold">Communication</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -410,7 +352,7 @@
   </footer>
 
   <script src="site.js"></script>
-  <script src="games.js"></script>
+  <script src="windows.js"></script>
 
 </body>
 </html>
