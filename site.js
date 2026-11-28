@@ -134,6 +134,125 @@ document.addEventListener("click", e => {
   if (btn) btn.closest("dialog")?.close();
 });
 
+/* JOIN THE TEAM: <form data-join> on team.html.
+   Once JOIN_ENDPOINT is set (the Google Apps Script web app in apps-script/join-form.gs),
+   applications go to a Google Sheet and resume files to Google Drive, and the drag-and-drop
+   resume box appears. Until then they go to the Fin City feedback Google Form, tagged
+   [JOIN THE TEAM], and people paste a resume link instead. */
+const JOIN_ENDPOINT = "https://script.google.com/macros/s/AKfycbwiUpLHtY4vjJQeciclihMXSF5tgZNjM3YkVZnN6_eO9A08kK_NtBKQsDs_qPuRdis/exec";
+document.querySelectorAll("form[data-join]").forEach(form => {
+  const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScggc8o4_XvvHshd4HBKBh8va9s70V7suW1k1Fg9x4aRYOqxQ/formResponse";
+  const MAX_BYTES = 5 * 1024 * 1024;
+  const TYPES = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+  const error = form.querySelector("[data-join-error]");
+  const done = form.querySelector("[data-join-done]");
+  const drop = form.querySelector("[data-drop]");
+  const fileInput = drop.querySelector("input[type=file]");
+  const fileBox = form.querySelector("[data-file]");
+  const fileName = form.querySelector("[data-file-name]");
+  const val = n => (form.elements[n].value || "").trim();
+  const wrap = el => el.closest(".jf-field, .jf-teams, .jf-check");
+  let resume = null;
+
+  /* resume: a drop box when files can be saved, otherwise a link field */
+  if (JOIN_ENDPOINT) {
+    drop.hidden = false;
+    form.querySelector("[data-resume-link]").hidden = true;
+    form.querySelector("[data-resume-hint]").hidden = true;
+  }
+  const typeOf = f => f.type || ({ pdf: TYPES[0], doc: TYPES[1], docx: TYPES[2] })[(f.name.split(".").pop() || "").toLowerCase()] || "";
+  function setFile(f) {
+    const w = wrap(drop);
+    w.classList.remove("is-bad");
+    if (!f) { resume = null; fileInput.value = ""; fileBox.hidden = true; drop.hidden = !JOIN_ENDPOINT; return; }
+    if (!TYPES.includes(typeOf(f))) { showError("Your resume needs to be a PDF or Word file."); w.classList.add("is-bad"); fileInput.value = ""; return; }
+    if (f.size > MAX_BYTES) { showError("Your resume is over 5 MB. Try saving it as a smaller PDF."); w.classList.add("is-bad"); fileInput.value = ""; return; }
+    error.hidden = true;
+    resume = f;
+    fileName.textContent = f.name + " (" + Math.max(1, Math.round(f.size / 1024)) + " KB)";
+    fileBox.hidden = false;
+    drop.hidden = true;
+  }
+  fileInput.addEventListener("change", () => setFile(fileInput.files[0]));
+  form.querySelector("[data-file-remove]").addEventListener("click", () => { setFile(null); fileInput.focus(); });
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("is-over"); }));
+  ["dragleave", "dragend"].forEach(t => drop.addEventListener(t, () => drop.classList.remove("is-over")));
+  drop.addEventListener("drop", e => {
+    e.preventDefault();
+    drop.classList.remove("is-over");
+    if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+  });
+
+  function showError(msg) { error.textContent = msg; error.hidden = false; }
+  form.addEventListener("input", e => { const w = wrap(e.target); if (w) w.classList.remove("is-bad"); });
+  form.addEventListener("change", e => { const w = wrap(e.target); if (w && e.target !== fileInput) w.classList.remove("is-bad"); });
+
+  const readBase64 = f => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] || "");
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(f);
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form.classList.contains("is-sending")) return;
+    const bad = [];
+    ["name", "grade", "why"].forEach(n => { if (!val(n)) bad.push(form.elements[n]); });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) bad.push(form.elements.email);
+    if (!form.querySelector("input[name=team]:checked")) bad.push(form.querySelector("input[name=team]"));
+    if (!form.elements.age.checked) bad.push(form.elements.age);
+    form.querySelectorAll(".is-bad").forEach(w => w.classList.remove("is-bad"));
+    if (bad.length) {
+      bad.forEach(el => wrap(el).classList.add("is-bad"));
+      showError("Please fill in the highlighted fields.");
+      bad[0].focus();
+      return;
+    }
+    error.hidden = true;
+    const team = form.querySelector("input[name=team]:checked").value;
+    form.classList.add("is-sending");
+    try {
+      let url, body;
+      if (JOIN_ENDPOINT) {
+        url = JOIN_ENDPOINT;
+        body = new URLSearchParams({
+          name: val("name"), email: val("email"), grade: val("grade"), school: val("school"), team,
+          why: val("why"), linkedin: val("linkedin"), website: val("website")
+        });
+        if (resume) {
+          body.set("resumeType", typeOf(resume));
+          body.set("resumeData", await readBase64(resume));
+        }
+      } else {
+        const lines = [
+          "[JOIN THE TEAM] " + team,
+          "Email: " + val("email"),
+          "Grade: " + val("grade"),
+          "School: " + (val("school") || "-"),
+          "LinkedIn: " + (val("linkedin") || "-"),
+          "Resume: " + (val("resume") || "-"),
+          "",
+          "Why they want to join:",
+          val("why")
+        ];
+        url = FEEDBACK_FORM;
+        body = new URLSearchParams({ "entry.1907891543": val("name"), "entry.2004043812": lines.join("\n") });
+        if (val("website")) { form.reset(); done.hidden = false; return; } // spam bot
+      }
+      await fetch(url, { method: "POST", mode: "no-cors", body });
+      form.reset();
+      setFile(null);
+      done.hidden = false;
+      done.focus();
+    } catch (err) {
+      showError("Couldn't send. Check your connection and try again.");
+    } finally {
+      form.classList.remove("is-sending");
+    }
+  });
+});
+
 /* FEEDBACK BOX: <form data-feedback> posts quietly to the Fin City feedback Google Form */
 document.querySelectorAll("form[data-feedback]").forEach(form => {
   const ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScggc8o4_XvvHshd4HBKBh8va9s70V7suW1k1Fg9x4aRYOqxQ/formResponse";

@@ -409,15 +409,18 @@
 
     <!-- FIN CITY LAUNCH POP-UP (opens once per visit, see site.js) -->
     <dialog class="win beta-pop" id="betaPop" data-autoshow aria-labelledby="betaPopTitle">
-      <div class="win-bar"><span class="win-title"><svg class="px-icon" aria-hidden="true"><use href="icons.svg#i-play"/></svg> FIN_CITY.EXE</span><button class="win-close" type="button" data-nodrag aria-label="Close">×</button></div>
+      <button class="win-close" type="button" aria-label="Close">&times;</button>
+      <div class="bp-shot">
+        <img src="img/fin-city/new-york.jpg" alt="" width="1280" height="720" loading="lazy">
+        <img class="beta-logo" src="Fin-City%20Pixel%20Skyline%20Logo.png" alt="Fin City game logo" width="140" height="140" loading="lazy">
+      </div>
       <div class="win-body">
-        <img class="beta-logo" src="Fin-City%20Pixel%20Skyline%20Logo.png" alt="Fin City game logo" width="140" height="140">
-        <p class="beta-tag">OUT NOW</p>
-        <h2 id="betaPopTitle">Fin City is live. Come play.</h2>
+        <p class="beta-tag"><span class="h-dot" aria-hidden="true"></span>Out now &middot; Free</p>
+        <h2 id="betaPopTitle">Fin City is live. <em>Come play.</em></h2>
         <p>Our free 3D money game has officially launched. Explore five cities, play 40+ activities and run a financial life of your own. No account needed.</p>
         <div class="beta-actions">
-          <a href="https://fincity.dev" class="btn" target="_blank" rel="noopener">Play at fincity.dev ↗</a>
-          <button type="button" class="btn btn-ghost" data-close>Maybe later</button>
+          <a href="https://fincity.dev" class="h-btn" target="_blank" rel="noopener">Play at fincity.dev <span class="arr" aria-hidden="true">&#8599;</span></a>
+          <button type="button" class="h-btn h-btn-ghost" data-close>Maybe later</button>
         </div>
       </div>
     </dialog>
@@ -448,6 +451,7 @@
           <h4>Get Involved</h4>
           <a href="https://fincity.dev" target="_blank" rel="noopener">Play Fin City</a>
           <a href="fin-city.html#feedback">Send feedback</a>
+          <a href="team.html#join">Join the team</a>
           <a href="partnerships.html">Partnerships</a>
           <a href="donate.html">Support Our Work</a>
         </div>

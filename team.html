@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; frame-src https://hcb.hackclub.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com https://script.google.com https://script.googleusercontent.com; frame-src https://hcb.hackclub.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -173,6 +173,11 @@
           <span class="tag green">Student-led</span>
           <span class="tag">Mission-driven</span>
         </div>
+        <a class="join-banner" href="#join">
+          <span class="h-dot" aria-hidden="true"></span>
+          <span><b>We're looking for new members.</b> <span class="long">Finance, tech, courses, outreach and marketing.</span></span>
+          <span class="go">Apply to join &darr;</span>
+        </a>
       </div>
     </section>
 
@@ -188,6 +193,84 @@
 
         <!-- TEAM SECTIONS ARE GENERATED FROM THE teamMembers ARRAY BELOW -->
         <div id="team-sections"></div>
+      </div>
+    </section>
+    <section class="section" id="join">
+      <div class="container join-grid">
+        <div class="join-copy reveal">
+          <div class="kicker">Join the team</div>
+          <h2>Help us teach the <span class="gold">next generation.</span></h2>
+          <p>We're students building free financial literacy programs and Fin City. If you want to help, apply below. It takes about three minutes, and we'll reply by email.</p>
+          <ul class="join-perks">
+            <li>Work on real projects, like Fin City and our free courses</li>
+            <li>Team up with students from other schools</li>
+            <li>Build skills and experience for college and beyond</li>
+          </ul>
+        </div>
+
+        <form class="join-form reveal" data-join novalidate>
+          <div class="jf-row">
+            <label class="jf-field"><span>Full name</span><input name="name" autocomplete="name" maxlength="80" required></label>
+            <label class="jf-field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+          </div>
+          <div class="jf-row">
+            <label class="jf-field"><span>Grade</span>
+              <select name="grade" required>
+                <option value="">Choose one</option>
+                <option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option>
+                <option>11th</option><option>12th</option><option>College</option><option>Other</option>
+              </select>
+            </label>
+            <label class="jf-field"><span>School <em>optional</em></span><input name="school" maxlength="120"></label>
+          </div>
+
+          <fieldset class="jf-teams">
+            <legend>Which team interests you?</legend>
+            <label><input type="radio" name="team" value="Finance" required><span>Finance</span></label>
+            <label><input type="radio" name="team" value="Technology"><span>Technology</span></label>
+            <label><input type="radio" name="team" value="Courses &amp; Certifications"><span>Courses</span></label>
+            <label><input type="radio" name="team" value="Outreach"><span>Outreach</span></label>
+            <label><input type="radio" name="team" value="Marketing"><span>Marketing</span></label>
+            <label><input type="radio" name="team" value="Not sure yet"><span>Not sure yet</span></label>
+          </fieldset>
+
+          <label class="jf-field"><span>Why do you want to join?</span>
+            <textarea name="why" maxlength="600" rows="4" placeholder="A few sentences is plenty." required></textarea>
+          </label>
+
+          <label class="jf-field"><span>LinkedIn <em>optional</em></span><input name="linkedin" inputmode="url" maxlength="200" placeholder="linkedin.com/in/your-name"></label>
+
+          <div class="jf-field jf-resume">
+            <span id="resumeLabel">Resume <em>optional</em></span>
+            <label class="jf-drop" data-drop hidden>
+              <input type="file" name="resumeFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="resumeLabel">
+              <span class="jf-drop-icon" aria-hidden="true">&uarr;</span>
+              <span class="jf-drop-text"><b>Drop your resume here</b> or click to choose a file.<small>PDF or Word, up to 5 MB</small></span>
+            </label>
+            <div class="jf-file" data-file hidden>
+              <span class="jf-file-icon" aria-hidden="true">&#128196;</span>
+              <span class="jf-file-name" data-file-name></span>
+              <button type="button" data-file-remove aria-label="Remove resume file">&times;</button>
+            </div>
+            <input name="resume" data-resume-link inputmode="url" maxlength="300" placeholder="Link to your resume (Google Drive or PDF)" aria-labelledby="resumeLabel">
+            <small class="jf-hint" data-resume-hint>Share a link that anyone can view.</small>
+          </div>
+          <input class="jf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="jf-check"><input type="checkbox" name="age" required><span>I'm 13 or older. <em>Under 13? Ask a parent to email us.</em></span></label>
+
+          <p class="jf-error" data-join-error role="alert" hidden>Please fill in the highlighted fields.</p>
+          <div class="jf-foot">
+            <button class="btn" type="submit">Send application &rarr;</button>
+            <span>See our <a class="text-link" href="privacy.html#join-form">privacy policy</a>.</span>
+          </div>
+
+          <div class="jf-done" data-join-done tabindex="-1" hidden>
+            <span class="jf-done-mark" aria-hidden="true">&#10003;</span>
+            <h3>Application sent!</h3>
+            <p>Thanks for applying. We'll get back to you by email.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -217,6 +300,7 @@
           <h4>Get Involved</h4>
           <a href="https://fincity.dev" target="_blank" rel="noopener">Play Fin City</a>
           <a href="fin-city.html#feedback">Send feedback</a>
+          <a href="team.html#join">Join the team</a>
           <a href="partnerships.html">Partnerships</a>
           <a href="donate.html">Support Our Work</a>
         </div>
@@ -316,7 +400,8 @@
         description: "Supports outreach initiatives and helps bring our programs to more students, schools, and community organizations.",
         interests: "Finance, Investing", hobbies: "Going to the gym" },
       { name: "Charlie Gelshenen", position: "Outreach Associate", department: "Outreach", level: "associate", photo: "",
-        description: "", interests: "", hobbies: "" },
+        description: "Supports outreach initiatives and helps connect our programs with students, schools, and community organizations.",
+        interests: "NFL, Geography", hobbies: "Tennis, Speech and Debate" },
 
       // MARKETING
       { name: "Sophia Zachariah", position: "Content Lead", department: "Marketing", level: "lead", photo: "IMG_0994.jpeg",
