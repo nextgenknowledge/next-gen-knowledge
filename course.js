@@ -239,11 +239,9 @@
       onScore: function (score, ok) {
         var wasPassed = finalPassed();
         state.final = record(state.final, score, ok);
-        var newCert = ok && !state.cert;
-        if (newCert) state.cert = { id: certId(), date: new Date().toISOString().slice(0, 10), name: '' };
+        if (ok && !state.cert) state.cert = { id: certId(), date: new Date().toISOString().slice(0, 10), name: '' };
         save();
-        if (ok && !wasPassed) track('course_completed', { course: C.id, score: score });
-        if (newCert) track('certificate_earned', { course: C.id, score: score }); // once per device
+        if (ok && !wasPassed) track('course_completed', { course: C.id, score: score }); // = certificate earned
       }
     });
   }
