@@ -239,9 +239,11 @@
       onScore: function (score, ok) {
         var wasPassed = finalPassed();
         state.final = record(state.final, score, ok);
-        if (ok && !state.cert) state.cert = { id: certId(), date: new Date().toISOString().slice(0, 10), name: '' };
+        var newCert = ok && !state.cert;
+        if (newCert) state.cert = { id: certId(), date: new Date().toISOString().slice(0, 10), name: '' };
         save();
         if (ok && !wasPassed) track('course_completed', { course: C.id, score: score });
+        if (newCert) track('certificate_earned', { course: C.id, score: score }); // once per device
       }
     });
   }
@@ -284,6 +286,11 @@
     });
     view.querySelector('[data-print]').addEventListener('click', function () {
       if (!input.value.trim()) { input.focus(); input.classList.add('need'); return; }
+      if (!state.cert.printed) { // count each certificate once, not every reprint
+        state.cert.printed = true;
+        save();
+        track('certificate_printed', { course: C.id });
+      }
       window.print();
     });
   }
