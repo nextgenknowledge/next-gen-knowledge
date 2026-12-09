@@ -30,9 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261128b">
-  <link rel="stylesheet" href="modern.css?v=20261128b">
-  <script src="transitions.js?v=20261128b"></script>
+  <link rel="stylesheet" href="site.css?v=20261209">
+  <link rel="stylesheet" href="modern.css?v=20261209">
+  <script src="transitions.js?v=20261209"></script>
 
 
   <script>
@@ -61,10 +61,10 @@
 <body class="m home">
 
   <div class="h-announce">
-    <a href="https://fincity.dev" target="_blank" rel="noopener">
+    <a href="stock-pitch.html">
       <span class="h-dot" aria-hidden="true"></span>
-      <span><b>Fin City is live.</b><span class="long"> Our free 3D money game for ages 6 to 18.</span></span>
-      <span class="go">Play now &#8599;</span>
+      <span><b>$100+ Stock Pitch Challenge.</b><span class="long"> Free for grades 6 to 12. Submissions open Saturday, Dec 12.</span></span>
+      <span class="go">Learn more &rarr;</span>
     </a>
   </div>
 
@@ -80,6 +80,7 @@
         <a href="programs.html">Programs</a>
         <a href="courses.html">Courses</a>
         <a href="fin-city.html">Fin City</a>
+        <a href="stock-pitch.html">Stock Pitch Challenge</a>
         <a href="team.html">Team</a>
         <a href="partnerships.html">Partners</a>
         <a href="donate.html">Donate</a>
@@ -149,8 +150,13 @@
     </section>
 
     <!-- JOIN THE TEAM -->
-    <section class="h-join" aria-label="Join our team">
+    <section class="h-join" aria-label="Stock Pitch Challenge and joining our team">
       <div class="container">
+        <a class="h-join-card h-pitch-card" href="stock-pitch.html">
+          <span class="h-join-badge"><span class="h-dot" aria-hidden="true"></span>Opens Sat, Dec 12</span>
+          <span class="h-join-text"><b>$100+ Stock Pitch Challenge.</b> Pitch one stock in a 30 to 60 second video. Free for grades 6 to 12.</span>
+          <span class="h-btn h-btn-sm">Learn more <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </a>
         <a class="h-join-card" href="team.html#join">
           <span class="h-join-badge"><span class="h-dot" aria-hidden="true"></span>Now recruiting</span>
           <span class="h-join-text"><b>Want to join the team?</b> We're looking for students to help with finance, tech, courses, outreach and marketing.</span>
@@ -258,18 +264,19 @@
     </section>
 
 
-    <dialog class="win beta-pop" id="betaPop" data-autoshow aria-labelledby="betaPopTitle">
+    <dialog class="win beta-pop pitch-pop" id="pitchPop" data-autoshow aria-labelledby="pitchPopTitle">
       <button class="win-close" type="button" aria-label="Close">&times;</button>
-      <div class="bp-shot">
-        <img src="img/fin-city/new-york.jpg" alt="" width="1280" height="720" loading="lazy">
-        <img class="beta-logo" src="Fin-City%20Pixel%20Skyline%20Logo.png" alt="Fin City game logo" width="140" height="140" loading="lazy">
+      <div class="pp-top" aria-hidden="true">
+        <div class="pp-row"><span>FIRST PLACE</span><b>&#9650; BULLISH</b></div>
+        <div class="pp-amt">$100<sup>+</sup></div>
+        <svg viewBox="0 0 320 70" preserveAspectRatio="none"><path class="ar" d="M0,62 L40,55 L70,58 L110,42 L140,47 L180,28 L210,33 L250,16 L280,21 L320,4 L320,70 L0,70 Z"/><path class="ln" d="M0,62 L40,55 L70,58 L110,42 L140,47 L180,28 L210,33 L250,16 L280,21 L320,4"/></svg>
       </div>
       <div class="win-body">
-        <p class="beta-tag"><span class="h-dot" aria-hidden="true"></span>Out now &middot; Free</p>
-        <h2 id="betaPopTitle">Fin City is live. <em>Come play.</em></h2>
-        <p>Our free 3D money game has officially launched. Explore five cities, play 40+ activities and run a financial life of your own. No account needed.</p>
+        <p class="beta-tag"><span class="h-dot" aria-hidden="true"></span>Opens Sat, Dec 12 &middot; Free</p>
+        <h2 id="pitchPopTitle">Stock Pitch Challenge. <em>Pitch it in 60 seconds.</em></h2>
+        <p>Make a 30 to 60 second video pitching one stock you believe in. Open to grades 6 to 12. The best pitch wins $100, and the prize pool may grow.</p>
         <div class="beta-actions">
-          <a href="https://fincity.dev" class="h-btn" target="_blank" rel="noopener">Play at fincity.dev <span class="arr" aria-hidden="true">&#8599;</span></a>
+          <a href="stock-pitch.html" class="h-btn">See the challenge <span class="arr" aria-hidden="true">&rarr;</span></a>
           <button type="button" class="h-btn h-btn-ghost" data-close>Maybe later</button>
         </div>
       </div>
@@ -328,8 +335,8 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261128b"></script>
-  <script src="windows.js?v=20261128b"></script>
+  <script src="site.js?v=20261209"></script>
+  <script src="windows.js?v=20261209"></script>
 
 </body>
 </html>

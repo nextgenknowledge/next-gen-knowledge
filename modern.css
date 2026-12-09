@@ -230,7 +230,9 @@ body.m::after { display: none; }
 .h-light .h-dot { background: #22A06B; }
 
 /* ---- responsive ---- */
-@media (max-width: 960px) {
+.h-links a { white-space: nowrap; }
+/* the nav has 8 links, so it folds into the menu button before it runs out of room */
+@media (max-width: 1200px) {
   .h-menu { display: block; }
   .h-links {
     position: absolute; top: 72px; left: 16px; right: 16px; display: none; flex-direction: column; align-items: stretch; gap: 2px;
@@ -241,6 +243,8 @@ body.m::after { display: none; }
   .h-links .h-btn { margin: 8px 0 0; justify-content: center; }
   .h-nav, .h-nav.scrolled { background: #F7F3EA; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .h-links { background: #FBF9F4; box-shadow: inset 0 0 0 1px rgba(11,20,36,.08), 0 30px 60px -20px rgba(11,20,36,.35); }
+}
+@media (max-width: 960px) {
   .h-ways { grid-template-columns: 1fr; grid-template-rows: none; }
   .h-card-big { grid-row: auto; }
   .h-press { grid-template-columns: 1fr; }
@@ -522,6 +526,10 @@ body.m::after { display: none; }
 .h-join-text b { color: var(--text); font-weight: 600; }
 .h-join-card:hover .h-btn { background: #F7E39A; }
 .h-join-card:hover .h-btn .arr { transform: translateX(3px); }
+/* Stock Pitch Challenge callout sits above the join card */
+.h-join .container { display: grid; gap: 14px; }
+.h-pitch-card .h-join-badge { background: rgba(241,215,120,.14); color: var(--gold-bright); }
+.h-pitch-card .h-dot { background: var(--gold-bright); }
 
 /* ================= POP-UP WINDOWS (modern) ================= */
 .m .win { border-radius: 24px; background: #0B1C33; box-shadow: inset 0 0 0 1px var(--hair), 0 40px 80px -30px rgba(0,0,0,.9); }
@@ -544,6 +552,18 @@ body.m::after { display: none; }
 .m .beta-pop .win-body { padding: 50px 26px 26px; }
 .m .beta-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 5px 11px; border-radius: 999px; animation: none; background: rgba(31,107,74,.1); color: #1F6B4A; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 .m .beta-tag .h-dot { background: #22A06B; }
+/* homepage pop-up for the Stock Pitch Challenge */
+.pp-top { padding: 26px 26px 0; color: #fff; background: radial-gradient(ellipse at 85% 0%, rgba(241,215,120,.28), transparent 60%), linear-gradient(160deg, #0E2240, #0B1C33 70%); }
+.pp-row { display: flex; justify-content: space-between; padding-right: 44px; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: #A9B8CC; }
+.pp-row b { color: var(--green); font-weight: 500; }
+.pp-amt { margin-top: 8px; font-family: var(--serif); font-size: 4.4rem; line-height: 1; color: var(--gold-bright); }
+.pp-amt sup { font-size: .45em; vertical-align: .9em; margin-left: 2px; }
+.pp-top svg { display: block; width: calc(100% + 52px); height: 70px; margin: 6px -26px 0; }
+.pp-top .ln { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pp-top .ar { fill: rgba(124,224,176,.14); }
+.m .pitch-pop .win-body { padding-top: 24px; }
+.m .pitch-pop .beta-tag { background: rgba(241,215,120,.35); color: #7A5A10; }
+.m .pitch-pop .beta-tag .h-dot { background: #C9A13C; }
 .m .beta-pop h2 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 6vw, 2.5rem); line-height: 1.02; letter-spacing: -.01em; color: #0B1424; }
 .m .beta-pop h2 em { color: #A27A12; }
 .m .beta-pop p { margin: 0 0 22px; max-width: none; color: #4A5568; }

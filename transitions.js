@@ -26,6 +26,7 @@
     "courses.html": ["Courses", "savings"],
     "programs.html": ["Programs", "receipt"],
     "fin-city.html": ["Fin City", "skyline"],
+    "stock-pitch.html": ["Stock Pitch", "stocks"],
     "team.html": ["Team", "card"],
     "partnerships.html": ["Partners", "vault"],
     "privacy.html": ["Privacy", "stamp"],

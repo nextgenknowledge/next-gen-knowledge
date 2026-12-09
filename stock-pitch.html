@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Stock Pitch Challenge | NextGen Knowledge</title>
+  <meta name="description" content="Pitch your best stock in a 30 to 60 second video for a chance to win $100. Free for students in grades 6 to 12.">
+  <meta name="theme-color" content="#081629">
+  <meta name="author" content="Next-Gen Knowledge">
+  <meta property="og:title" content="Stock Pitch Challenge | NextGen Knowledge">
+  <meta property="og:description" content="Pitch your best stock in a 30 to 60 second video for a chance to win $100. Free for students in grades 6 to 12.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nextgenknowledge.org/share-nextgen.jpg">
+  <meta property="og:image:alt" content="NextGen Knowledge and the Fin City game">
+  <meta property="og:url" content="https://nextgenknowledge.org/stock-pitch.html">
+  <meta property="og:site_name" content="NextGen Knowledge">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stock Pitch Challenge | NextGen Knowledge">
+  <meta name="twitter:description" content="Pitch your best stock in a 30 to 60 second video for a chance to win $100. Free for students in grades 6 to 12.">
+  <meta name="twitter:image" content="https://nextgenknowledge.org/share-nextgen.jpg">
+  <link rel="canonical" href="https://nextgenknowledge.org/stock-pitch.html">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://nextgenknowledge.org/#org", "name": "NextGen Knowledge", "alternateName": "Next-Gen Knowledge", "url": "https://nextgenknowledge.org/", "logo": "https://nextgenknowledge.org/logo.png", "description": "A student-led educational organization making real-world financial literacy free and accessible for students, through hands-on programs, community workshops and Fin City, a free 3D money game.", "sameAs": ["https://www.instagram.com/nextgen.knowledge/", "https://www.linkedin.com/company/next-gen-knowledge/"]}]}</script>
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261209">
+  <link rel="stylesheet" href="modern.css?v=20261209">
+  <script src="transitions.js?v=20261209"></script>
+
+  <script>
+    // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
+    (function () {
+      var events = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'];
+      function load() {
+        events.forEach(function (e) { window.removeEventListener(e, load); });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FXJKCLQMSN';
+        document.head.appendChild(s);
+      }
+      events.forEach(function (e) { window.addEventListener(e, load, { passive: true }); });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FXJKCLQMSN');
+  </script>
+
+  <style>
+    /* "Opening soon" badge next to the title */
+    .sp-badge {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px;
+      font-family: var(--mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase;
+      color: #7A5A10; background: rgba(241,215,120,.4); box-shadow: inset 0 0 0 1px rgba(162,122,18,.35);
+    }
+    .sp-badge i { width: 8px; height: 8px; border-radius: 50%; background: #C9A13C; animation: sp-pulse 1.6s ease-in-out infinite; }
+    @keyframes sp-pulse { 50% { opacity: .35; } }
+    .page-stock-pitch .page-hero h1 { margin: 0; }
+    .sp-sub { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.25; color: #A27A12 !important; }
+
+    /* the disabled "Submissions opening soon" button */
+    .inner .btn.sp-disabled, .inner .page-hero .btn.sp-disabled {
+      background: #D9D6CF; color: #6B6A66; box-shadow: none; cursor: not-allowed; transform: none; opacity: 1;
+    }
+    .inner .section .btn.sp-disabled { background: rgba(255,255,255,.1); color: #8FA2BA; }
+    .inner .btn.sp-disabled:hover { transform: none; box-shadow: none; }
+
+    /* hero prize card with the quick facts */
+    .sp-prize {
+      position: relative; max-width: 440px; margin-left: auto; padding: 28px; border-radius: 28px; color: #fff;
+      background: radial-gradient(ellipse at 85% 0%, rgba(241,215,120,.25), transparent 60%), linear-gradient(160deg, #0E2240, #0B1C33 70%);
+      box-shadow: 0 40px 70px -36px rgba(11,20,36,.7);
+    }
+    .sp-prize-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; color: #A9B8CC; }
+    .sp-prize-top b { color: var(--green); font-weight: 500; }
+    .sp-prize-amt { margin: 12px 0 4px; font-family: var(--serif); font-size: clamp(4rem, 8vw, 5.4rem); line-height: 1; color: var(--gold-bright); }
+    .sp-prize-amt sup { font-size: .45em; vertical-align: .9em; margin-left: 2px; }
+    .sp-prize .grow { margin: 0; font-size: .92rem; line-height: 1.5; color: #C7D3E3 !important; }
+    .sp-prize dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
+    .sp-prize dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #8FA2BA; }
+    .sp-prize dd { margin: 3px 0 0; font-size: .98rem; font-weight: 600; color: #fff; }
+
+    /* what makes a great pitch */
+    .sp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .sp-box { padding: 26px; border-radius: 22px; background: #0B1C33; box-shadow: inset 0 0 0 1px var(--hair); }
+    .sp-box h3 { margin: 0 0 6px; font-size: 1.2rem; }
+    .sp-box > p { margin: 0 0 16px; color: var(--muted); }
+    .sp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: q; }
+    .sp-list li { position: relative; padding-left: 40px; color: var(--muted); line-height: 1.5; }
+    .sp-list li b { color: var(--text); font-weight: 600; }
+    .sp-list li::before {
+      position: absolute; left: 0; top: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%;
+      font-size: .8rem; font-weight: 600; color: #14110A; background: var(--gold-bright);
+    }
+    .sp-list.check li::before { content: "✓"; color: var(--green); background: rgba(124,224,176,.12); }
+    .sp-list.num li { counter-increment: q; }
+    .sp-list.num li::before { content: counter(q); }
+
+    /* judging */
+    .sp-judge-h { margin: 44px 0 14px; font-size: 1.2rem; }
+    .sp-judge-h span { margin-left: 8px; font-family: var(--mono); font-size: .74rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-bright); }
+    .sp-judge { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .sp-judge div { padding: 18px 20px; border-radius: 18px; background: #0B1C33; box-shadow: inset 0 0 0 1px var(--hair); }
+    .sp-judge b { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 400; line-height: 1; color: var(--gold-bright); }
+    .sp-judge strong { display: block; margin: 8px 0 4px; font-weight: 600; color: var(--text); }
+    .sp-judge span { font-size: .9rem; line-height: 1.45; color: var(--muted); }
+
+    /* enter + rules */
+    .sp-enter { max-width: 780px; margin: 0 auto; padding: clamp(28px, 5vw, 44px); border-radius: 28px; text-align: center; background: linear-gradient(160deg, #0E2240, #0B1C33 70%); box-shadow: inset 0 0 0 1px var(--hair); }
+    .sp-enter .kicker { justify-content: center; }
+    .sp-enter > p { max-width: 580px; margin: 14px auto 0; color: var(--muted); }
+    .sp-enter .btn { margin-top: 24px; }
+    .sp-enter .faq { margin-top: 26px; text-align: left; }
+    .sp-enter .faq .sp-list { padding: 0 20px 20px; }
+    .sp-ask { margin-top: 22px !important; font-size: .95rem; }
+    .sp-ask a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+    @media (max-width: 1020px) { .sp-judge { grid-template-columns: 1fr 1fr; } .sp-prize { margin: 0; } }
+    @media (max-width: 900px) {
+      .page-stock-pitch .split-2 { grid-template-columns: 1fr; gap: 40px; }
+      .sp-two { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      .sp-prize, .sp-box { padding: 22px; }
+      .page-stock-pitch .hero-actions .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sp-badge i { animation: none; } }
+  </style>
+</head>
+
+<body class="m inner page-stock-pitch">
+
+  <!-- NAVIGATION -->
+  <header class="h-nav h-top" id="hNav">
+    <div class="container h-nav-in">
+      <a href="index.html" class="h-brand" aria-label="NextGen Knowledge homepage">
+        <img src="logo.png" alt="" width="34" height="34">
+        <span>NextGen Knowledge</span>
+      </a>
+      <button class="h-menu" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="h-links" id="navLinks" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="courses.html">Courses</a>
+        <a href="fin-city.html">Fin City</a>
+        <a href="stock-pitch.html" aria-current="page">Stock Pitch Challenge</a>
+        <a href="team.html">Team</a>
+        <a href="partnerships.html">Partners</a>
+        <a href="donate.html">Donate</a>
+        <a href="https://fincity.dev" class="h-btn h-btn-sm" target="_blank" rel="noopener">Play Fin City</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container split-2">
+        <div>
+          <span class="sp-badge"><i aria-hidden="true"></i>Opens Saturday, Dec 12</span>
+          <h1>Stock Pitch <span class="gold">Challenge</span></h1>
+          <p class="sp-sub">Think you can spot a winning stock? Prove it in under a minute.</p>
+          <p class="lede">A free contest for students in grades 6 to 12. Make a 30 to 60 second video pitching one stock you believe in. The most convincing, creative pitch wins.</p>
+          <div class="hero-actions">
+            <!-- TODO: replace with entry form link when submissions open -->
+            <button type="button" class="btn sp-disabled" disabled aria-disabled="true">Submissions open Sat, Dec 12</button>
+            <a href="#pitch" class="btn btn-ghost">How it works ↓</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="sp-prize">
+            <div class="sp-prize-top"><span>FIRST PLACE</span><b>▲ BULLISH</b></div>
+            <div class="sp-prize-amt">$100<sup>+</sup></div>
+            <p class="grow">The prize pool may grow as sponsors join, and we may pay out to the top 3.</p>
+            <dl>
+              <div><dt>Submissions open</dt><dd>Sat, Dec 12</dd></div>
+              <div><dt>Length</dt><dd>30 to 60 seconds</dd></div>
+              <div><dt>Deadline</dt><dd>Sat, Jan 3, 11:59 PM ET</dd></div>
+              <div><dt>Winner announced</dt><dd>Sat, Jan 10</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT MAKES A GREAT PITCH -->
+    <section id="pitch" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">The pitch</div>
+          <h2>What makes a <span class="gold">great pitch.</span></h2>
+          <p>Not a slideshow or a book report. Think of the short finance videos on TikTok, YouTube Shorts or Reels.</p>
+        </div>
+        <div class="sp-two">
+          <div class="sp-box reveal">
+            <h3>Answer three questions</h3>
+            <p>Use real numbers and keep it simple.</p>
+            <ol class="sp-list num">
+              <li><b>What does the company do?</b> One sentence a friend would get.</li>
+              <li><b>Why is it a good investment?</b> Back it up with one or two real numbers, like revenue growth or P/E ratio, and explain them.</li>
+              <li><b>What could go wrong?</b> Name one real risk.</li>
+            </ol>
+          </div>
+          <div class="sp-box reveal">
+            <h3>Make it worth watching</h3>
+            <p>Fast, engaging and easy to follow.</p>
+            <ul class="sp-list check">
+              <li><b>Hook us in 3 seconds.</b></li>
+              <li><b>Real video,</b> not static slides: you on camera, a voiceover or screen recordings.</li>
+              <li><b>Bring numbers to life</b> with on-screen stats, a chart or a quick competitor comparison.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sp-judge-h reveal">How it's judged <span>100 points</span></h3>
+        <div class="sp-judge reveal">
+          <div><b>40</b><strong>Analysis</strong><span>Real numbers and an honest risk</span></div>
+          <div><b>30</b><strong>Creativity</strong><span>Strong hook and visuals that land</span></div>
+          <div><b>20</b><strong>Clarity</strong><span>Easy to follow for anyone</span></div>
+          <div><b>10</b><strong>Rules</strong><span>Right length, one stock, on time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO ENTER + RULES -->
+    <section id="enter" class="section alt">
+      <div class="container">
+        <div class="sp-enter reveal">
+          <div class="kicker">How to enter</div>
+          <h2>Get your pitch <span class="gold">ready.</span></h2>
+          <p>Submissions open <strong>Saturday, December 12</strong>. You'll share a link to your video (unlisted YouTube, Google Drive, or a public Instagram or TikTok post tagging @nextgen.knowledge) through a form on this page.</p>
+          <!-- TODO: replace with entry form link when submissions open -->
+          <button type="button" class="btn sp-disabled" disabled aria-disabled="true">Submissions open Sat, Dec 12</button>
+
+          <div class="faq">
+            <details id="rules">
+              <summary>Read the rules</summary>
+              <ul class="sp-list check">
+                <li>Free to enter, one entry per student, grades 6 to 12.</li>
+                <li>30 to 60 seconds, about any publicly traded company.</li>
+                <li>Your work must be your own. AI can help with research or editing, but not make the whole video.</li>
+                <li>Only use music from your app's or platform's licensed library.</li>
+                <li>Students under 18 need a parent or guardian's permission.</li>
+                <li>By entering, you let NextGen Knowledge share your video and first name on its website and social media.</li>
+                <li>Prizes may change: the pool may grow with sponsors, and we may award the top 3.</li>
+                <li>This is an educational contest, not investment advice.</li>
+              </ul>
+            </details>
+          </div>
+
+          <p class="sp-ask">Questions? Email <a href="mailto:nextgen.knowledge123@gmail.com?subject=Stock%20Pitch%20Challenge">nextgen.knowledge123@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="logo.png" alt="NextGen Knowledge logo" width="44" height="44">
+            <span class="brand-name">NextGen Knowledge<small>REAL-WORLD EDUCATION</small></span>
+          </a>
+          <p class="footer-about">A student-led educational organization focused on making practical financial literacy and real-world learning more accessible.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="about.html">About Us</a>
+          <a href="programs.html">Programs</a>
+          <a href="courses.html">Free Course</a>
+          <a href="team.html">Our Team</a>
+          <a href="fin-city.html">Fin City</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Involved</h4>
+          <a href="https://fincity.dev" target="_blank" rel="noopener">Play Fin City</a>
+          <a href="fin-city.html#feedback">Send feedback</a>
+          <a href="team.html#join">Join the team</a>
+          <a href="partnerships.html">Partnerships</a>
+          <a href="donate.html">Support Our Work</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://www.instagram.com/nextgen.knowledge/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/company/next-gen-knowledge/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:nextgen.knowledge123@gmail.com">Email Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html#cookies">Cookie Policy</a>
+          <a href="privacy.html#deleting-data">Delete My Data</a>
+          <a href="accessibility.html">Accessibility</a>
+        </div>
+      </div>
+
+      <div class="footer-receipt">
+        <span>© <span id="currentYear">2026</span> NEXT-GEN KNOWLEDGE. ALL RIGHTS RESERVED.</span>
+        <span class="gold">*** CHANGE DUE: YOUR FUTURE ***</span>
+        <span>LEARN TODAY. BUILD TOMORROW.</span>
+      </div>
+      <p class="sponsor-note">Next-Gen Knowledge is a fiscally sponsored project of the Hack Club Foundation, a 501(c)(3) non-profit. Everything we share is for education only and is not financial advice.</p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=20261209"></script>
+
+</body>
+</html>
