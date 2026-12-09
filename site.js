@@ -253,6 +253,71 @@ document.querySelectorAll("form[data-join]").forEach(form => {
   });
 });
 
+/* STOCK PITCH CHALLENGE: <form data-pitch> on stock-pitch.html.
+   Locked until submissions open: set PITCH_OPEN to true and unlock the form in the HTML.
+   Entries post to the same Apps Script web app as the join form (form=pitch), which writes
+   them to the "Stock Pitch Entries" tab. */
+const PITCH_OPEN = false;
+document.querySelectorAll("form[data-pitch]").forEach(form => {
+  const error = form.querySelector("[data-pitch-error]");
+  const done = form.querySelector("[data-pitch-done]");
+  const parent = form.querySelector(".sp-parent");
+  const val = n => (form.elements[n].value || "").trim();
+  const wrap = el => el.closest(".jf-field, .jf-check");
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const isLink = v => /^https?:\/\/\S+\.\S+/i.test(v);
+
+  form.elements.adult.addEventListener("change", () => parent.classList.toggle("is-adult", form.elements.adult.checked));
+  form.addEventListener("input", e => { const w = wrap(e.target); if (w) w.classList.remove("is-bad"); });
+  form.addEventListener("change", e => { const w = wrap(e.target); if (w) w.classList.remove("is-bad"); });
+  const showError = msg => { error.textContent = msg; error.hidden = false; };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!PITCH_OPEN || form.classList.contains("is-locked") || form.classList.contains("is-sending")) return;
+    const adult = form.elements.adult.checked;
+    const bad = [];
+    ["name", "grade", "stock"].forEach(n => { if (!val(n)) bad.push(form.elements[n]); });
+    if (!isEmail(val("email"))) bad.push(form.elements.email);
+    if (!isLink(val("video"))) bad.push(form.elements.video);
+    if (!adult) {
+      if (!val("parentName")) bad.push(form.elements.parentName);
+      if (!isEmail(val("parentEmail")) || val("parentEmail").toLowerCase() === val("email").toLowerCase()) bad.push(form.elements.parentEmail);
+      if (!form.elements.parentOk.checked) bad.push(form.elements.parentOk);
+    }
+    if (!form.elements.rules.checked) bad.push(form.elements.rules);
+    form.querySelectorAll(".is-bad").forEach(w => w.classList.remove("is-bad"));
+    if (bad.length) {
+      bad.forEach(el => wrap(el).classList.add("is-bad"));
+      showError(bad.includes(form.elements.parentEmail) && isEmail(val("parentEmail"))
+        ? "Your parent or guardian's email needs to be different from yours."
+        : "Please fill in the highlighted fields.");
+      bad[0].focus();
+      return;
+    }
+    error.hidden = true;
+    form.classList.add("is-sending");
+    try {
+      if (!val("website")) {
+        await fetch(JOIN_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams({
+          form: "pitch", name: val("name"), email: val("email"), grade: val("grade"), school: val("school"),
+          stock: val("stock"), video: val("video"), adult: adult ? "yes" : "no",
+          parentName: adult ? "" : val("parentName"), parentEmail: adult ? "" : val("parentEmail"),
+          parentOk: adult ? "" : "yes", website: val("website")
+        }) });
+      }
+      form.reset();
+      parent.classList.remove("is-adult");
+      done.hidden = false;
+      done.focus();
+    } catch (err) {
+      showError("Couldn't send. Check your connection and try again.");
+    } finally {
+      form.classList.remove("is-sending");
+    }
+  });
+});
+
 /* FEEDBACK BOX: <form data-feedback> posts quietly to the Fin City feedback Google Form */
 document.querySelectorAll("form[data-feedback]").forEach(form => {
   const ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScggc8o4_XvvHshd4HBKBh8va9s70V7suW1k1Fg9x4aRYOqxQ/formResponse";

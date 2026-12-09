@@ -20,10 +20,14 @@ const TYPES = {
 };
 const HEADERS = ["Received", "Name", "Email", "Grade", "School", "Team", "Why they want to join", "LinkedIn", "Resume"];
 
+const PITCH_SHEET = "Stock Pitch Entries";
+const PITCH_HEADERS = ["Received", "Name", "Email", "Grade", "School", "Company", "Video link", "18 or older", "Parent or guardian", "Parent email", "Parent approved"];
+
 function doPost(e) {
   try {
     const p = (e && e.parameter) || {};
     if (p.website) return reply_({ ok: true }); // spam bot filled the hidden field
+    if (p.form === "pitch") return pitch_(p);
 
     const name = clean_(p.name, 80);
     const email = clean_(p.email, 120);
@@ -47,6 +51,32 @@ function doPost(e) {
   } catch (err) {
     return reply_({ ok: false, error: String(err) });
   }
+}
+
+// Stock Pitch Challenge entries (stock-pitch.html)
+function pitch_(p) {
+  const email = clean_(p.email, 120);
+  const adult = p.adult === "yes";
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!clean_(p.name, 80) || !ok.test(email) || !/^https?:\/\//i.test(clean_(p.video, 300))) return reply_({ ok: false, error: "missing fields" });
+  if (!adult && (!ok.test(clean_(p.parentEmail, 120)) || p.parentOk !== "yes")) return reply_({ ok: false, error: "missing parent permission" });
+  tab_(PITCH_SHEET, PITCH_HEADERS).appendRow([
+    new Date(), clean_(p.name, 80), email, clean_(p.grade, 20), clean_(p.school, 120), clean_(p.stock, 80),
+    clean_(p.video, 300), adult ? "Yes" : "No", adult ? "" : clean_(p.parentName, 80), adult ? "" : clean_(p.parentEmail, 120),
+    adult ? "" : "Yes"
+  ].map(safe_));
+  return reply_({ ok: true });
+}
+
+function tab_(name, headers) {
+  const book = SpreadsheetApp.openById(SHEET_ID);
+  let sh = book.getSheetByName(name);
+  if (!sh) {
+    sh = book.insertSheet(name);
+    sh.appendRow(headers);
+    sh.setFrozenRows(1);
+  }
+  return sh;
 }
 
 function sheet_() {
