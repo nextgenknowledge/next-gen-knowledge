@@ -596,3 +596,9 @@ body.m::after { display: none; }
 .jf-file button:hover { background: rgba(255,255,255,.18); }
 .jf-resume.is-bad .jf-drop { border-color: #FF8A7A; }
 .jf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ================= CALMER DETAILS =================
+   No blinking or pulsing dots, and no italic accent words in headings. */
+.h-dot, .h-live::before, .live-tag::before, .insert, .beta-tag, .m .beta-tag { animation: none; }
+.h-dot { box-shadow: none; }
+.h-title em, .h-close-card h2 em, .inner h1 .gold, .inner h2 .gold, .m h1 em, .m h2 em, .m h3 em { font-style: normal; }
