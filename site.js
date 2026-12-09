@@ -265,7 +265,16 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
   const val = n => (form.elements[n].value || "").trim();
   const wrap = el => el.closest(".jf-field, .jf-check");
   const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  const isLink = v => /^https?:\/\/\S+\.\S+/i.test(v);
+  /* video links must come from one of these sites */
+  const VIDEO_HOSTS = ["youtube.com", "youtu.be", "drive.google.com", "tiktok.com", "instagram.com"];
+  const fullLink = v => /^https?:\/\//i.test(v) ? v : "https://" + v; // people often paste without https://
+  const isLink = v => {
+    try {
+      const u = new URL(fullLink(v));
+      const host = u.hostname.replace(/^(www|m)\./, "");
+      return /^https?:$/.test(u.protocol) && VIDEO_HOSTS.some(h => host === h || host.endsWith("." + h));
+    } catch (e) { return false; }
+  };
 
   form.elements.adult.addEventListener("change", () => parent.classList.toggle("is-adult", form.elements.adult.checked));
   form.addEventListener("input", e => { const w = wrap(e.target); if (w) w.classList.remove("is-bad"); });
@@ -285,11 +294,14 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
       if (!isEmail(val("parentEmail")) || val("parentEmail").toLowerCase() === val("email").toLowerCase()) bad.push(form.elements.parentEmail);
       if (!form.elements.parentOk.checked) bad.push(form.elements.parentOk);
     }
+    if (!form.elements.shared.checked) bad.push(form.elements.shared);
     if (!form.elements.rules.checked) bad.push(form.elements.rules);
     form.querySelectorAll(".is-bad").forEach(w => w.classList.remove("is-bad"));
     if (bad.length) {
       bad.forEach(el => wrap(el).classList.add("is-bad"));
-      showError(bad.includes(form.elements.parentEmail) && isEmail(val("parentEmail"))
+      showError(bad.includes(form.elements.video) && val("video")
+        ? "Your video link needs to be from YouTube, Google Drive, TikTok or Instagram."
+        : bad.includes(form.elements.parentEmail) && isEmail(val("parentEmail"))
         ? "Your parent or guardian's email needs to be different from yours."
         : "Please fill in the highlighted fields.");
       bad[0].focus();
@@ -301,7 +313,7 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
       if (!val("website")) {
         await fetch(JOIN_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams({
           form: "pitch", name: val("name"), email: val("email"), grade: val("grade"), school: val("school"),
-          stock: val("stock"), video: val("video"), adult: adult ? "yes" : "no",
+          stock: val("stock"), video: fullLink(val("video")), adult: adult ? "yes" : "no",
           parentName: adult ? "" : val("parentName"), parentEmail: adult ? "" : val("parentEmail"),
           parentOk: adult ? "" : "yes", website: val("website")
         }) });
