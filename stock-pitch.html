@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://www.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -30,9 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261209d">
-  <link rel="stylesheet" href="modern.css?v=20261209d">
-  <script src="transitions.js?v=20261209d"></script>
+  <link rel="stylesheet" href="site.css?v=20261210">
+  <link rel="stylesheet" href="modern.css?v=20261210">
+  <script src="transitions.js?v=20261210"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -128,6 +128,14 @@
     .sp-parent-p { margin: -8px 0 0 !important; font-size: .9rem; }
     .sp-parent.is-adult .jf-row, .sp-parent.is-adult .jf-check:first-of-type { display: none; }
     @media (max-width: 640px) { .sp-form .jf-row { grid-template-columns: 1fr; } }
+    .sp-video .sp-link { display: grid; gap: 14px; }
+    .sp-video .sp-link[hidden] { display: none; }
+    .sp-video .sp-link .jf-hint { margin: -6px 0 0; }
+    .sp-swap { justify-self: start; text-align: left; padding: 4px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: .9rem; color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+    .sp-bar { position: relative; height: 34px; overflow: hidden; border-radius: 10px; background: rgba(255,255,255,.06); }
+    .sp-bar[hidden] { display: none; }
+    .sp-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(124,224,176,.35); transition: width .2s; }
+    .sp-bar span { position: relative; display: block; padding: 0 14px; line-height: 34px; font-size: .88rem; color: var(--text); }
     .sp-enter .faq { margin-top: 26px; text-align: left; }
     .sp-enter .faq .sp-list { padding: 0 20px 20px; }
     .sp-ask { margin-top: 22px !important; font-size: .95rem; }
@@ -245,7 +253,7 @@
         <div class="sp-enter reveal">
           <div class="kicker">How to enter</div>
           <h2>Get your pitch <span class="gold">ready.</span></h2>
-          <p>Submissions open <strong>Saturday, December 12</strong>. Share a link to your video (unlisted YouTube, Google Drive, or a public Instagram or TikTok post tagging @nextgen.knowledge) using the form below.</p>
+          <p>Submissions open <strong>Saturday, December 12</strong>. Share a link to your posted video, or upload the file right in the form below from your phone or computer. If you post on Instagram or TikTok, tag @nextgen.knowledge.</p>
 
           <!-- ENTRY FORM. Locked until submissions open. To open it:
                1. remove "disabled" from the <fieldset> below and the "is-locked" class from the form,
@@ -268,12 +276,28 @@
                 </label>
                 <label class="jf-field"><span>School <em>optional</em></span><input name="school" maxlength="120"></label>
               </div>
-              <div class="jf-row">
-                <label class="jf-field"><span>Company you're pitching</span><input name="stock" maxlength="80" placeholder="e.g. Apple (AAPL)" required></label>
-                <label class="jf-field"><span>Link to your video</span><input name="video" type="url" inputmode="url" maxlength="300" placeholder="https://" required></label>
+              <label class="jf-field"><span>Company you're pitching</span><input name="stock" maxlength="80" placeholder="e.g. Apple (AAPL)" required></label>
+
+              <div class="jf-field jf-resume sp-video" data-video>
+                <span id="videoLabel">Your video</span>
+                <label class="jf-drop" data-vdrop>
+                  <input type="file" name="videoFile" accept="video/*" aria-labelledby="videoLabel">
+                  <span class="jf-drop-icon" aria-hidden="true">&uarr;</span>
+                  <span class="jf-drop-text"><b>Upload your video</b> Tap or click to choose it from your phone or computer, or drag it here.<small>Any video file, up to 500 MB</small></span>
+                </label>
+                <div class="jf-file" data-vfile hidden>
+                  <span class="jf-file-icon" aria-hidden="true">&#127916;</span>
+                  <span class="jf-file-name" data-vname></span>
+                  <button type="button" data-vremove aria-label="Remove video">&times;</button>
+                </div>
+                <div class="sp-bar" data-vbar hidden><i data-vfill></i><span data-vpct>Uploading 0%</span></div>
+                <div class="sp-link" data-vlink hidden>
+                  <input name="video" type="url" inputmode="url" maxlength="300" placeholder="https://" aria-labelledby="videoLabel">
+                  <small class="jf-hint">YouTube (unlisted is fine), Google Drive, TikTok or Instagram.</small>
+                  <label class="jf-check"><input type="checkbox" name="shared"><span>I checked that anyone with the link can watch my video. <em>On Google Drive, set sharing to "Anyone with the link."</em></span></label>
+                </div>
+                <button type="button" class="sp-swap" data-vswap>Already posted it? Paste a link instead</button>
               </div>
-              <small class="jf-hint">YouTube (unlisted is fine), Google Drive, TikTok or Instagram.</small>
-              <label class="jf-check"><input type="checkbox" name="shared" required><span>I checked that anyone with the link can watch my video. <em>On Google Drive, set sharing to "Anyone with the link."</em></span></label>
 
               <div class="sp-parent">
                 <p class="sp-parent-h">Parent or guardian permission</p>
@@ -311,7 +335,7 @@
                 <li>30 to 60 seconds, about any publicly traded company.</li>
                 <li>Your work must be your own. AI can help with research or editing, but not make the whole video.</li>
                 <li>Only use music from your app's or platform's licensed library.</li>
-                <li>If we can't open your video link, we'll email you once to fix it.</li>
+                <li>If we can't open your video, we'll email you once to fix it.</li>
                 <li>By entering, you let NextGen Knowledge share your video and full name on its website and social media.</li>
                 <li>Prizes may change: the pool may grow with sponsors, and we may award the top 3.</li>
                 <li>This is an educational contest, not investment advice.</li>
@@ -377,7 +401,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261209d"></script>
+  <script src="site.js?v=20261210"></script>
 
 </body>
 </html>

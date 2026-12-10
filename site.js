@@ -256,14 +256,18 @@ document.querySelectorAll("form[data-join]").forEach(form => {
 /* STOCK PITCH CHALLENGE: <form data-pitch> on stock-pitch.html.
    Locked until submissions open: set PITCH_OPEN to true and unlock the form in the HTML.
    Entries post to the same Apps Script web app as the join form (form=pitch), which writes
-   them to the "Stock Pitch Entries" tab. */
+   them to the "Stock Pitch Entries" tab. Students either upload a video file, which goes
+   straight from their browser into the "Stock Pitch Videos" Drive folder (the script only
+   opens the upload, form=video-session), or paste a link to a video they already posted. */
 const PITCH_OPEN = false;
 document.querySelectorAll("form[data-pitch]").forEach(form => {
   const error = form.querySelector("[data-pitch-error]");
   const done = form.querySelector("[data-pitch-done]");
   const parent = form.querySelector(".sp-parent");
+  const submit = form.querySelector("button[type=submit]");
+  const submitText = submit.innerHTML;
   const val = n => (form.elements[n].value || "").trim();
-  const wrap = el => el.closest(".jf-field, .jf-check");
+  const wrap = el => el.closest(".jf-check, .jf-field");
   const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   /* video links must come from one of these sites */
   const VIDEO_HOSTS = ["youtube.com", "youtu.be", "drive.google.com", "tiktok.com", "instagram.com"];
@@ -275,11 +279,77 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
       return /^https?:$/.test(u.protocol) && VIDEO_HOSTS.some(h => host === h || host.endsWith("." + h));
     } catch (e) { return false; }
   };
+  const showError = msg => { error.textContent = msg; error.hidden = false; };
+
+  /* video: upload a file (default) or paste a link */
+  const VIDEO_MAX = 500 * 1024 * 1024;
+  const box = form.querySelector("[data-video]");
+  const drop = box.querySelector("[data-vdrop]");
+  const fileInput = form.elements.videoFile;
+  const fileBox = box.querySelector("[data-vfile]");
+  const bar = box.querySelector("[data-vbar]");
+  const fill = box.querySelector("[data-vfill]");
+  const pct = box.querySelector("[data-vpct]");
+  const linkBox = box.querySelector("[data-vlink]");
+  const swap = box.querySelector("[data-vswap]");
+  let video = null, useLink = false;
+  const isVideo = f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i.test(f.name);
+  const sizeText = b => b >= 1048576 ? Math.round(b / 1048576) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  function setVideo(f) {
+    box.classList.remove("is-bad");
+    if (!f) { video = null; fileInput.value = ""; fileBox.hidden = true; drop.hidden = false; return; }
+    if (!isVideo(f)) { showError("That file isn't a video. Choose an MP4, MOV or other video file."); box.classList.add("is-bad"); fileInput.value = ""; return; }
+    if (f.size > VIDEO_MAX) { showError("Your video is over 500 MB. Try exporting it at 1080p, or paste a link instead."); box.classList.add("is-bad"); fileInput.value = ""; return; }
+    error.hidden = true;
+    video = f;
+    box.querySelector("[data-vname]").textContent = f.name + " (" + sizeText(f.size) + ")";
+    fileBox.hidden = false;
+    drop.hidden = true;
+  }
+  function setMode(link) {
+    useLink = link;
+    box.classList.remove("is-bad");
+    linkBox.hidden = !link;
+    drop.hidden = link || !!video;
+    fileBox.hidden = link || !video;
+    swap.textContent = link ? "Upload the video file instead" : "Already posted it? Paste a link instead";
+  }
+  fileInput.addEventListener("change", () => setVideo(fileInput.files[0]));
+  box.querySelector("[data-vremove]").addEventListener("click", () => { setVideo(null); fileInput.focus(); });
+  swap.addEventListener("click", () => setMode(!useLink));
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("is-over"); }));
+  ["dragleave", "dragend"].forEach(t => drop.addEventListener(t, () => drop.classList.remove("is-over")));
+  drop.addEventListener("drop", e => {
+    e.preventDefault();
+    drop.classList.remove("is-over");
+    if (e.dataTransfer.files.length) setVideo(e.dataTransfer.files[0]);
+  });
+  const progress = p => { fill.style.width = p + "%"; pct.textContent = p < 100 ? "Uploading " + p + "%" : "Uploaded. Saving your entry..."; };
+
+  /* 1) ask the script for a private Drive upload address, 2) send the file straight to Drive */
+  async function uploadVideo(f) {
+    const r = await fetch(JOIN_ENDPOINT, { method: "POST", body: new URLSearchParams({
+      form: "video-session", name: f.name, size: String(f.size), type: f.type || "video/mp4", origin: location.origin
+    }) });
+    const s = await r.json();
+    if (!s.ok || !s.url) throw new Error(s.error || "upload could not start");
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open("PUT", s.url);
+      x.upload.onprogress = e => { if (e.lengthComputable) progress(Math.min(99, Math.floor(e.loaded / e.total * 100))); };
+      x.onload = () => {
+        let id = "";
+        try { id = JSON.parse(x.responseText).id; } catch (e) {}
+        if (x.status >= 200 && x.status < 300 && id) { progress(100); resolve(id); } else reject(new Error("upload failed"));
+      };
+      x.onerror = () => reject(new Error("upload failed"));
+      x.send(f);
+    });
+  }
 
   form.elements.adult.addEventListener("change", () => parent.classList.toggle("is-adult", form.elements.adult.checked));
   form.addEventListener("input", e => { const w = wrap(e.target); if (w) w.classList.remove("is-bad"); });
-  form.addEventListener("change", e => { const w = wrap(e.target); if (w) w.classList.remove("is-bad"); });
-  const showError = msg => { error.textContent = msg; error.hidden = false; };
+  form.addEventListener("change", e => { const w = wrap(e.target); if (w && e.target !== fileInput) w.classList.remove("is-bad"); });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -288,18 +358,21 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
     const bad = [];
     ["name", "grade", "stock"].forEach(n => { if (!val(n)) bad.push(form.elements[n]); });
     if (!isEmail(val("email"))) bad.push(form.elements.email);
-    if (!isLink(val("video"))) bad.push(form.elements.video);
+    if (useLink) {
+      if (!isLink(val("video"))) bad.push(form.elements.video);
+      if (!form.elements.shared.checked) bad.push(form.elements.shared);
+    } else if (!video) bad.push(fileInput);
     if (!adult) {
       if (!val("parentName")) bad.push(form.elements.parentName);
       if (!isEmail(val("parentEmail")) || val("parentEmail").toLowerCase() === val("email").toLowerCase()) bad.push(form.elements.parentEmail);
       if (!form.elements.parentOk.checked) bad.push(form.elements.parentOk);
     }
-    if (!form.elements.shared.checked) bad.push(form.elements.shared);
     if (!form.elements.rules.checked) bad.push(form.elements.rules);
     form.querySelectorAll(".is-bad").forEach(w => w.classList.remove("is-bad"));
     if (bad.length) {
-      bad.forEach(el => wrap(el).classList.add("is-bad"));
-      showError(bad.includes(form.elements.video) && val("video")
+      bad.forEach(el => (el === fileInput ? box : wrap(el)).classList.add("is-bad"));
+      showError(bad.includes(fileInput) && bad.length === 1 ? "Please upload your video, or paste a link to it."
+        : bad.includes(form.elements.video) && val("video")
         ? "Your video link needs to be from YouTube, Google Drive, TikTok or Instagram."
         : bad.includes(form.elements.parentEmail) && isEmail(val("parentEmail"))
         ? "Your parent or guardian's email needs to be different from yours."
@@ -309,23 +382,42 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
     }
     error.hidden = true;
     form.classList.add("is-sending");
+    submit.disabled = true;
     try {
       if (!val("website")) {
-        await fetch(JOIN_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams({
+        const entry = {
           form: "pitch", name: val("name"), email: val("email"), grade: val("grade"), school: val("school"),
-          stock: val("stock"), video: fullLink(val("video")), adult: adult ? "yes" : "no",
+          stock: val("stock"), adult: adult ? "yes" : "no",
           parentName: adult ? "" : val("parentName"), parentEmail: adult ? "" : val("parentEmail"),
           parentOk: adult ? "" : "yes", website: val("website")
-        }) });
+        };
+        if (useLink) entry.video = fullLink(val("video"));
+        else {
+          submit.textContent = "Uploading your video...";
+          bar.hidden = false;
+          progress(0);
+          entry.videoId = await uploadVideo(video);
+        }
+        submit.textContent = "Saving your entry...";
+        const r = await fetch(JOIN_ENDPOINT, { method: "POST", body: new URLSearchParams(entry) });
+        const res = await r.json().catch(() => ({ ok: true }));
+        if (!res.ok) throw new Error(res.error || "save failed");
       }
       form.reset();
+      setVideo(null);
+      setMode(false);
+      bar.hidden = true;
       parent.classList.remove("is-adult");
       done.hidden = false;
       done.focus();
     } catch (err) {
-      showError("Couldn't send. Check your connection and try again.");
+      bar.hidden = true;
+      showError(useLink ? "Couldn't send. Check your connection and try again."
+        : "Your video didn't finish uploading. Check your connection and try again, or paste a link instead.");
     } finally {
       form.classList.remove("is-sending");
+      submit.disabled = false;
+      submit.innerHTML = submitText;
     }
   });
 });
