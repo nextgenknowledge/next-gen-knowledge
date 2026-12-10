@@ -422,6 +422,18 @@ document.querySelectorAll("form[data-pitch]").forEach(form => {
   });
 });
 
+/* STOCK PITCH GUIDE: floating "Scroll down to enter" hand, hidden once the entry section is on screen */
+document.querySelectorAll("[data-guide]").forEach(guide => {
+  const target = document.getElementById("enter");
+  if (!target || !("IntersectionObserver" in window)) return;
+  guide.hidden = false;
+  new IntersectionObserver(([e]) => {
+    const past = e.isIntersecting || e.boundingClientRect.top < 0;
+    guide.classList.toggle("is-gone", past);
+    guide.tabIndex = past ? -1 : 0;
+  }, { rootMargin: "0px 0px -25% 0px" }).observe(target);
+});
+
 /* FEEDBACK BOX: <form data-feedback> posts quietly to the Fin City feedback Google Form */
 document.querySelectorAll("form[data-feedback]").forEach(form => {
   const ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScggc8o4_XvvHshd4HBKBh8va9s70V7suW1k1Fg9x4aRYOqxQ/formResponse";
