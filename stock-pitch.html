@@ -30,9 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261210c">
-  <link rel="stylesheet" href="modern.css?v=20261210c">
-  <script src="transitions.js?v=20261210c"></script>
+  <link rel="stylesheet" href="site.css?v=20261212">
+  <link rel="stylesheet" href="modern.css?v=20261212">
+  <script src="transitions.js?v=20261212"></script>
 
   <script>
     // Load Google Analytics on the first real interaction, so bots that only open the page aren't counted
@@ -188,13 +188,12 @@
     <section class="page-hero">
       <div class="container split-2">
         <div>
-          <span class="sp-badge"><i aria-hidden="true"></i>Opens Saturday, Dec 12</span>
+          <span class="sp-badge"><i aria-hidden="true"></i>Open now · Deadline Jan 3</span>
           <h1>Stock Pitch <span class="gold">Challenge</span></h1>
           <p class="sp-sub">Think you can spot a winning stock? Prove it in under a minute.</p>
           <p class="lede">A free contest for students in grades 6 to 12. Make a 30 to 60 second video pitching one stock you believe in. The most convincing, creative pitch wins.</p>
           <div class="hero-actions">
-            <!-- TODO: replace with entry form link when submissions open -->
-            <button type="button" class="btn sp-disabled" disabled aria-disabled="true">Submissions open Sat, Dec 12</button>
+            <a href="#enter" class="btn">Enter now ↓</a>
             <a href="#pitch" class="btn btn-ghost">How it works ↓</a>
           </div>
         </div>
@@ -260,15 +259,14 @@
         <div class="sp-enter reveal">
           <div class="kicker">How to enter</div>
           <h2>Get your pitch <span class="gold">ready.</span></h2>
-          <p>Submissions open <strong>Saturday, December 12</strong>. Share a link to your posted video, or upload the file right in the form below from your phone or computer. If you post on Instagram or TikTok, tag @nextgen.knowledge.</p>
+          <p>Submissions are open until <strong>Saturday, January 3 at 11:59 PM ET</strong>. Share a link to your posted video, or upload the file right in the form below from your phone or computer. If you post on Instagram or TikTok, tag @nextgen.knowledge.</p>
 
-          <!-- ENTRY FORM. Locked until submissions open. To open it:
-               1. remove "disabled" from the <fieldset> below and the "is-locked" class from the form,
-               2. set PITCH_OPEN = true in site.js. Entries go to the "Stock Pitch Entries" tab of the
-                  NGK Team Applications Google Sheet (apps-script/join-form.gs). -->
-          <form class="join-form sp-form is-locked" data-pitch novalidate>
-            <p class="sp-lock" role="status"><svg class="sp-lock-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="9" rx="2.5"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"/><path d="M10 12v2"/></svg> Locked until Saturday, December 12</p>
-            <fieldset disabled>
+          <!-- ENTRY FORM. Open for submissions (PITCH_OPEN = true in site.js). To lock it again, add
+               "disabled" to the <fieldset> below and the "is-locked" class to the form, and set
+               PITCH_OPEN = false. Entries go to the "Stock Pitch Entries" tab of the
+               NGK Team Applications Google Sheet (apps-script/join-form.gs). -->
+          <form class="join-form sp-form" data-pitch novalidate>
+            <fieldset>
               <legend class="sr-only">Stock Pitch Challenge entry</legend>
               <div class="jf-row">
                 <label class="jf-field"><span>Your full name</span><input name="name" autocomplete="name" maxlength="80" required></label>
@@ -414,7 +412,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261210c"></script>
+  <script src="site.js?v=20261212"></script>
 
 </body>
 </html>

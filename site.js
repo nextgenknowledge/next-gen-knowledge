@@ -259,7 +259,7 @@ document.querySelectorAll("form[data-join]").forEach(form => {
    them to the "Stock Pitch Entries" tab. Students either upload a video file, which goes
    straight from their browser into the "Stock Pitch Videos" Drive folder (the script only
    opens the upload, form=video-session), or paste a link to a video they already posted. */
-const PITCH_OPEN = false;
+const PITCH_OPEN = true;
 document.querySelectorAll("form[data-pitch]").forEach(form => {
   const error = form.querySelector("[data-pitch-error]");
   const done = form.querySelector("[data-pitch-done]");
